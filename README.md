@@ -86,6 +86,9 @@ swift-ecore validate instance.xmi --metamodel schema.ecore
 # Convert a model from XMI to JSON, with the classes and references of its metamodel
 swift-ecore convert library.xmi library.json --metamodel library.ecore
 
+# Write references to other documents by their full URIs rather than relative to the output
+swift-ecore convert models/notes.xmi output/notes.xmi --metamodel Notes.ecore --document-uris absolute
+
 # Show every class of a metamodel with its features
 swift-ecore inspect metamodel.ecore --detail full
 
@@ -116,8 +119,24 @@ swift-ecore generate model/library.ecore --language c --output c-src/
 ### swift-atl
 
 ```bash
-# Run a transformation
+# Run a transformation; the target refers to elements of the source by relative URIs
 swift-atl transform Families2Persons.atl --source families.xmi --target persons.xmi
+
+# Refer to elements of the source by their full URIs instead
+swift-atl transform TaskNotes.atl --source models/tasks.xmi --target output/notes.xmi \
+  --document-uris absolute
+
+# Stop with an error, rather than warn, when two rules extending the same rule match an element
+swift-atl transform TaskNotes.atl --source models/tasks.xmi --target output/notes.xmi \
+  --sibling-rule-conflicts error
+
+# Let a rule that extends another transform the elements that both match, as in version 0.6
+swift-atl transform TaskNotes.atl --source models/tasks.xmi --target output/notes.xmi \
+  --sub-rule-precedence extending-rule
+
+# Pass over an abstract rule none of whose sub-rules match, and ignore abstract rules that no rule extends
+swift-atl transform TaskNotes.atl --source models/tasks.xmi --target output/notes.xmi \
+  --abstract-rule-matching skip --abstract-leaf-rules ignore
 
 # Check a transformation against its metamodels without running it
 swift-atl transform Families2Persons.atl --validate-only \
@@ -173,9 +192,13 @@ swift-epsilon eol run report.eol --model Bank=bank.xmi -m Bank.ecore
 # Check a model against EVL constraints
 swift-epsilon evl validate rules.evl --model Bank=bank.xmi -m Bank.ecore
 
-# Transform a model with ETL
+# Transform a model with ETL; the target refers to elements of other models by relative URIs
 swift-epsilon etl transform bank2ledger.etl --model Bank=bank.xmi \
   --target Ledger=ledger.xmi -m Bank.ecore -m Ledger.ecore
+
+# Store models that refer to each other in a new directory, where they refer to each other
+swift-epsilon eol run rename.eol --model Tasks=models/tasks.xmi --model Notes=models/notes.xmi \
+  -m Tasks.ecore -m Notes.ecore --store Tasks=output/tasks.xmi --store Notes=output/notes.xmi
 
 # Generate text from an EGL template
 swift-epsilon egl generate accounts.egl --model Bank=bank.xmi -m Bank.ecore -o accounts.txt
@@ -218,6 +241,18 @@ introduce each tool step by step.
 - [ModellingPipeline](https://mipalgu.github.io/swift-modelling/documentation/modellingpipeline/index.html)
   and [ModellingCommandLine](https://mipalgu.github.io/swift-modelling/documentation/modellingcommandline/index.html):
   libraries for other packages and tools
+- [ModelTyping](https://mipalgu.github.io/swift-modelling/documentation/modeltyping/index.html):
+  the model typing checks of `check-compat`
+
+## Related Packages
+
+- [swift-ecore](https://mipalgu.github.io/swift-ecore/) - EMF/Ecore metamodelling, OCL, generator models and multi-level modelling ([GitHub](https://github.com/mipalgu/swift-ecore))
+- [swift-aql](https://mipalgu.github.io/swift-aql/) - AQL model queries ([GitHub](https://github.com/mipalgu/swift-aql))
+- [swift-mtl](https://mipalgu.github.io/swift-mtl/) - MTL model-to-text generation ([GitHub](https://github.com/mipalgu/swift-mtl))
+- [swift-atl](https://mipalgu.github.io/swift-atl/) - ATL model transformations ([GitHub](https://github.com/mipalgu/swift-atl))
+- [swift-henshin](https://mipalgu.github.io/swift-henshin/) - Henshin graph transformation, critical pair analysis and state-space exploration ([GitHub](https://github.com/mipalgu/swift-henshin))
+- [swift-epsilon](https://mipalgu.github.io/swift-epsilon/) - Epsilon model management languages (EOL, EVL, ETL and EGL) ([GitHub](https://github.com/mipalgu/swift-epsilon))
+- [swift-xtend](https://mipalgu.github.io/swift-xtend/) - Xtend generators and transformations ([GitHub](https://github.com/mipalgu/swift-xtend))
 
 ## Licence
 

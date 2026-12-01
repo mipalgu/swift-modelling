@@ -1,4 +1,8 @@
-# swift-ecore
+# ``swift_ecore``
+
+@Metadata {
+    @DisplayName("swift-ecore")
+}
 
 Work with Ecore metamodels and model instances.
 
@@ -240,6 +244,8 @@ swift-ecore convert <input-file> --output <output-file> [options]
   levels when `--validate` checks it (default `declared`)
 - `--reference-style <encoded|plain>` - How an XMI output spells references into itself
   (default `encoded`)
+- `--document-uris <relative|absolute>` - How an XMI output refers to elements of other documents
+  (default `relative`, or the `document-uris` key of the configuration file)
 - `--force` - Overwrite the output file if it exists
 - `--config <file>`, `--no-config` - Read the named configuration file instead of the `.swift-modelling.json` found from the current directory, or read none (see Environment and Configuration File below)
 - `-v, --verbose` - Show progress
@@ -291,6 +297,15 @@ Framework, with references as attribute values holding the fragment alone
 (`type="cls:DataType //@classifiers.0"`), as Eclipse writes XMI model files. Both styles load
 again.
 
+A model that refers to elements of another document, such as a note that refers to tasks in
+`tasks.xmi`, refers to it from the XMI output relative to the output:
+`../models/tasks.xmi#//@tasks.1` for an output in another directory, `tasks.xmi#//@tasks.1` for one
+beside it. The output then holds no absolute path and loads again as long as the documents keep
+their relative locations. `--document-uris absolute` writes the full URI of the other document
+instead, such as a `file:` URI. A URI that cannot be made relative, such as one on another drive,
+is written in full either way. The converted document takes the location of the output, and is
+written exactly as a copy of the input in the new format would be.
+
 **Examples:**
 
 ```bash
@@ -305,6 +320,9 @@ swift-ecore convert data.txt result.xmi --input-format json --output-format xmi
 
 # Write XMI whose same-document references match the files Eclipse writes
 swift-ecore convert model.json model.xmi --metamodel MyMetamodel.ecore --reference-style plain
+
+# Refer to the elements of other documents by their full URIs
+swift-ecore convert models/notes.xmi output/notes.xmi --metamodel Notes.ecore --document-uris absolute
 
 # Convert a metamodel to JSON and back
 swift-ecore convert shop.ecore shop.json
@@ -901,7 +919,7 @@ honour the following keys, each of which the option of the same name on the comm
 | `convert`, `validate`, `inspect`, `compare`, `statistics` | also `output-encoding` |
 | `validate` | also `strict-aql`, `strict` and `require-explicit-values` |
 | `convert`, `validate`, `inspect` | also `level-crossing` |
-| `convert` | also `reference-style` |
+| `convert` | also `reference-style` and `document-uris` |
 | `create` | `encoding`, `km3-primitives`, `package-name`, `ns-uri`, `ns-prefix`, `asdl-enumerations`, `langium-types`, `sdf3-labels`, `output-encoding` |
 | `genmodel` | `semantics`, `container-scope`, `unset-features`, `output-encoding`, `defaults`, `root-extends-class`, `operation-reflection`, `import-organizing`, `base-package`, `prefix`, `jdk-level` |
 | `generate` | also `code-style`, `defaults`, `root-extends-class`, `operation-reflection`, `import-organizing` |
@@ -971,15 +989,76 @@ swift-ecore validate migrated.xmi --metamodel improved.ecore
 swift-ecore compare legacy.xmi migrated.xmi --metamodel legacy.ecore --metamodel improved.ecore --summary
 ```
 
+## Related Documentation
+
+### Library Documentation
+
+- [swift-ecore](https://mipalgu.github.io/swift-ecore/) - EMF/Ecore metamodelling, OCL, generator models and multi-level modelling ([GitHub](https://github.com/mipalgu/swift-ecore))
+- [ECore](https://mipalgu.github.io/swift-ecore/documentation/ecore/) - Metamodels, models and resources, with XMI and JSON serialisation
+- [OCL](https://mipalgu.github.io/swift-ecore/documentation/ocl/) - The Object Constraint Language for constraints and queries
+- [GenModel](https://mipalgu.github.io/swift-ecore/documentation/genmodel/) - Eclipse generator models
+- [MultiLevel](https://mipalgu.github.io/swift-ecore/documentation/multilevel/) - Multi-level (deep) modelling with clabjects, levels and potency
+- [ModellingGenerators](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/index.html) - Generator models, the template sets for Java, Swift, C and C++, and the verification exports
+
+### Tutorials
+
+- [All tutorials](https://mipalgu.github.io/swift-modelling/tutorials/tutorials/index.html)
+
+#### Ecore Metamodelling
+
+- [Creating Your First Ecore Metamodel](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/01-first-metamodel/index.html)
+- [Working with Model Instances](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/02-model-instances/index.html)
+- [Metamodel Relationships](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/03-metamodel-relationships/index.html)
+- [Advanced Metamodel Features](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/04-advanced-features/index.html)
+- [JSON and XMI Formats](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/05-xmi-json-conversion/index.html)
+- [Querying Models with AQL](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/06-querying-models/index.html)
+- [Cross-Resource References](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/07-cross-resource-refs/index.html)
+
+#### OCL Constraints
+
+- [OCL Constraints and Validation](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/ocl-01-constraints/index.html)
+- [Constraints in OCLinEcore and Complete OCL](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/formats-04-ocl-languages/index.html)
+
+#### Metamodel Languages and Formats
+
+- [Metamodels in KM3](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/formats-01-km3/index.html)
+- [EMOF Metamodels and UML Models](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/formats-02-uml-emof/index.html)
+- [Textual Metamodels with Emfatic and Xcore](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/formats-03-emfatic-xcore/index.html)
+- [Constraints in OCLinEcore and Complete OCL](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/formats-04-ocl-languages/index.html)
+
+#### From Grammars to Metamodels
+
+- [Importing Abstract Syntax](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/grammar-01-abstract-syntax/index.html)
+- [Importing Grammars](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/grammar-02-concrete-syntax/index.html)
+
+#### Formal Verification Exports
+
+- [Checking a Metamodel with Alloy](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/verification-01-alloy/index.html)
+
+#### Java Code Generation
+
+- [From Ecore to a Generator Model](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/java-01-ecore-to-genmodel/index.html)
+- [From a Generator Model to Java](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/java-02-genmodel-to-java/index.html)
+
+#### Multi-Level Modelling
+
+- [Multi-Level Modelling with Potency](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/multilevel-01-deep-modelling/index.html)
+
+#### Integrated Workflows
+
+- [Complete MDE Workflow: From Metamodel to Code](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/01-complete-mde-workflow/index.html)
+- [Model Refactoring Pipeline](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/02-model-refactoring-pipeline/index.html)
+- [Cross-Format Integration](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/03-cross-format-integration/index.html)
+
+### References
+
+- [Eclipse Modeling Framework (EMF)](https://eclipse.dev/emf/)
+- [OMG MOF (Meta Object Facility)](https://www.omg.org/mof/)
+- [OMG XMI (XML Metadata Interchange)](https://www.omg.org/spec/XMI/)
+
 ## Topics
 
 ### Essentials
 
 - <doc:GettingStarted>
 - <doc:UnderstandingSwiftEcore>
-
-## See Also
-
-- [Eclipse Modeling Framework (EMF)](https://eclipse.dev/emf/)
-- [OMG MOF (Meta Object Facility)](https://www.omg.org/mof/)
-- [OMG XMI (XML Metadata Interchange)](https://www.omg.org/spec/XMI/)

@@ -1,0 +1,9 @@
+-- @path ModelA=/ModelA/ModelA.ecore
+-- @path ModelB=/ModelB/ModelB.ecore
+-- @path Target=/Target/Target.ecore
+
+module MultiSourceExample;
+create OUT: Target from INA: ModelA, INB: ModelB;
+
+-- Access elements from both source models
+-- Use ModelA!Type and ModelB!Type, the metamodels of INA and INB

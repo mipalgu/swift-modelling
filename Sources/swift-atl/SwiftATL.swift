@@ -76,7 +76,7 @@ struct SwiftATLCommand: AsyncParsableCommand {
             transformations while providing enhanced performance through Swift's concurrent
             execution model and type safety.
             """,
-        version: "0.8.1",
+        version: "0.8.5",
         subcommands: [
             ParseCommand.self,
             ValidateCommand.self,

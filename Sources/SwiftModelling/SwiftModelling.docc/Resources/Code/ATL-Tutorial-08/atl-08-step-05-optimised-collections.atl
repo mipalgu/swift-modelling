@@ -1,0 +1,12 @@
+-- @path Source=/Source/Source.ecore
+-- @path Target=/Target/Target.ecore
+
+module OptimisationExample;
+create OUT: Target from IN: Source;
+
+-- OPTIMISED: one select with both conditions traverses the elements once,
+-- instead of a second select over an intermediate collection
+helper context Source!Container def: activeHighPriorityNames: Sequence(String) =
+    self.elements
+        ->select(e | e.active and e.priority > 5)
+        ->collect(e | e.name);

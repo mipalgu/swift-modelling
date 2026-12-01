@@ -18,13 +18,13 @@ SwiftModelling provides a comprehensive suite of CLI tools for Model-Driven Engi
 
 ### CLI Tools
 
-- swift-ecore: Model validation, conversion, querying, generator models and code generation
-- swift-atl: Model transformation execution and generation from Ecore models
-- swift-mtl: Template-based code generation
-- swift-aql: Evaluation of AQL queries against models
-- swift-henshin: Henshin graph transformation: applying rules and units, validation, conflict and dependency analysis, and state-space exploration
-- swift-epsilon: Epsilon languages: EOL programs, EVL constraints, ETL transformations and EGL templates
-- swift-xtend: Xtend methods and generators run on models
+- [swift-ecore](https://mipalgu.github.io/swift-modelling/documentation/swift_ecore/index.html): Model validation, conversion, querying, generator models and code generation
+- [swift-atl](https://mipalgu.github.io/swift-modelling/documentation/swift_atl/index.html): Model transformation execution and generation from Ecore models
+- [swift-mtl](https://mipalgu.github.io/swift-modelling/documentation/swift_mtl/index.html): Template-based code generation
+- [swift-aql](https://mipalgu.github.io/swift-modelling/documentation/swift_aql/index.html): Evaluation of AQL queries against models
+- [swift-henshin](https://mipalgu.github.io/swift-modelling/documentation/swift_henshin/index.html): Henshin graph transformation: applying rules and units, validation, conflict and dependency analysis, and state-space exploration
+- [swift-epsilon](https://mipalgu.github.io/swift-modelling/documentation/swift_epsilon/index.html): Epsilon languages: EOL programs, EVL constraints, ETL transformations and EGL templates
+- [swift-xtend](https://mipalgu.github.io/swift-modelling/documentation/swift_xtend/index.html): Xtend methods and generators run on models
 
 The documentation of each tool lists its commands and options, and describes its features in detail.
 
@@ -32,19 +32,19 @@ The documentation of each tool lists its commands and options, and describes its
 
 The tools `swift-ecore`, `swift-atl`, `swift-mtl` and `swift-aql` are built on four packages, each a pure Swift implementation without Java dependencies:
 
-- **swift-ecore**: the Ecore metamodel, resources, and XMI and JSON serialisation
-- **swift-atl**: the ATL parser and execution engine
-- **swift-mtl**: the MTL parser, runtime and generation engine
-- **swift-aql**: the AQL expression language that templates and queries share
+- **[swift-ecore](https://mipalgu.github.io/swift-ecore/)**: the Ecore metamodel, resources, and XMI and JSON serialisation
+- **[swift-atl](https://mipalgu.github.io/swift-atl/)**: the ATL parser and execution engine
+- **[swift-mtl](https://mipalgu.github.io/swift-mtl/)**: the MTL parser, runtime and generation engine
+- **[swift-aql](https://mipalgu.github.io/swift-aql/)**: the AQL expression language that templates and queries share
 
-The tools `swift-henshin`, `swift-epsilon` and `swift-xtend` build on the packages of the same names, which implement Henshin, the Epsilon languages and Xtend in pure Swift on swift-ecore.
+The tools `swift-henshin`, `swift-epsilon` and `swift-xtend` build on the packages of the same names, [swift-henshin](https://mipalgu.github.io/swift-henshin/), [swift-epsilon](https://mipalgu.github.io/swift-epsilon/) and [swift-xtend](https://mipalgu.github.io/swift-xtend/), which implement Henshin, the Epsilon languages and Xtend in pure Swift on swift-ecore.
 
 Besides the tools, this package offers these library products:
 
-- **ModellingGenerators**: the generator model pipeline and the bundled template sets for Swift, Java, C and C++
-- **ModellingPipeline**: steps for running ATL transformations and MTL generations on models in memory, a locator for template sets in the resource directories of other packages, and a pipeline that loads, transforms, generates from and saves models in sequence
-- **ModelTyping**: model types and the checks of `check-compat` that decide whether an ATL transformation, an MTL template or an AQL expression written for one metamodel can be reused with another
-- **ModellingCommandLine**: the option groups that the tools share, such as `--param`, `--template-path`, `--metamodel`, `--code-style`, `--encoding` and `--semantics`, and a parser for families of `name=value` options, for command-line tools of other packages
+- **[ModellingGenerators](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/index.html)**: the generator model pipeline and the bundled template sets for Swift, Java, C and C++
+- **[ModellingPipeline](https://mipalgu.github.io/swift-modelling/documentation/modellingpipeline/index.html)**: steps for running ATL transformations and MTL generations on models in memory, a locator for template sets in the resource directories of other packages, and a pipeline that loads, transforms, generates from and saves models in sequence
+- **[ModelTyping](https://mipalgu.github.io/swift-modelling/documentation/modeltyping/index.html)**: model types and the checks of `check-compat` that decide whether an ATL transformation, an MTL template or an AQL expression written for one metamodel can be reused with another
+- **[ModellingCommandLine](https://mipalgu.github.io/swift-modelling/documentation/modellingcommandline/index.html)**: the option groups that the tools share, such as `--param`, `--template-path`, `--metamodel`, `--code-style`, `--encoding` and `--semantics`, and a parser for families of `name=value` options, for command-line tools of other packages
 
 All model types are value types (structs) for thread safety, with ID-based reference resolution for bidirectional relationships. Resources provide object ownership and cross-reference resolution as in the Eclipse Modeling Framework, using actor-based concurrency.
 
@@ -58,24 +58,24 @@ All model types are value types (structs) for thread safety, with ID-based refer
 
 Convert an Ecore model into an Eclipse generator model (`.genmodel`) and into Java that compiles against the EMF runtime, with `swift-ecore genmodel` and `swift-ecore generate --language java`, or in one step with `swift-atl generate --language java`.
 
-- Converting Ecore to GenModel and Java: the commands, every option and the files written, with the Eclipse extended library example.
-- Matching Eclipse: how the output relates to Eclipse's generator, and the options that choose between its behaviours.
-- Both articles belong to the ModellingGenerators documentation, which also covers template sets and Java generation. Find them in the sidebar or on the front page of this site.
+- [Converting Ecore to GenModel and Java](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/convertingecoretojava/index.html): the commands, every option and the files written, with the Eclipse extended library example.
+- [Matching Eclipse](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/matchingeclipse/index.html): how the output relates to Eclipse's generator, and the options that choose between its behaviours.
+- Both articles belong to the [ModellingGenerators documentation](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/index.html), which also covers template sets and Java generation. Find them in the sidebar or on the front page of this site.
 - <doc:Tutorials>: a step-by-step tutorial on the same conversion.
 
 ### From Ecore to Swift
 
 Generate Swift model code that compiles against the ECore runtime, from an Ecore model or a generator model, with `swift-ecore generate` (Swift is its default language) or `swift-atl generate --language swift`. The code is written by the bundled `swift` template set, so it can be customised with `--template-path` like the Java output.
 
-- Swift Generation: what the set writes for classes, enumerations, data types, packages and factories, how names are made safe, and how existing files are merged. Find it in the ModellingGenerators documentation.
+- [Swift Generation](https://mipalgu.github.io/swift-modelling/documentation/modellinggenerators/swiftgeneration/index.html): what the set writes for classes, enumerations, data types, packages and factories, how names are made safe, and how existing files are merged. Find it in the ModellingGenerators documentation.
 
 ### Incremental Execution
 
 Applications that keep a model open, such as editors, can bring the results of queries and transformations up to date after each change instead of computing them afresh. Incremental execution is offered by the libraries only: every command of the tools reads its files, runs once and exits, so it has no incremental form.
 
-- **ATL**: `ATLIncrementalTransformation` of the swift-atl package executes a module once, records what its guards and bindings read, and propagates later changes of the source models to the target models with `update()`. The article Incremental Transformations of the ATL library describes it.
-- **AQL**: `AQLIncrementalExpression` of the swift-aql package keeps the value of an expression up to date and reports the elements added to and removed from it, and `AQLQueryObserver` refreshes many expressions at once. The article Incremental Queries of the AQL library describes them.
-- **Ecore**: the ECore library of the swift-ecore package provides what both build on: change observation with `ResourceChangeQueue`, dependencies with `ModelDependencies` and `ModelDependencyRecorder`, and their impact with `ModelChangeImpact`, as its article Incremental Evaluation describes.
+- **ATL**: `ATLIncrementalTransformation` of the swift-atl package executes a module once, records what its guards and bindings read, and propagates later changes of the source models to the target models with `update()`. The article [Incremental Transformations](https://mipalgu.github.io/swift-atl/documentation/atl/incrementaltransformations/) of the ATL library describes it.
+- **AQL**: `AQLIncrementalExpression` of the swift-aql package keeps the value of an expression up to date and reports the elements added to and removed from it, and `AQLQueryObserver` refreshes many expressions at once. The article [Incremental Queries](https://mipalgu.github.io/swift-aql/documentation/aql/incrementalqueries/) of the AQL library describes them.
+- **Ecore**: the ECore library of the swift-ecore package provides what both build on: change observation with `ResourceChangeQueue`, dependencies with `ModelDependencies` and `ModelDependencyRecorder`, and their impact with `ModelChangeImpact`, as its article [Incremental Evaluation](https://mipalgu.github.io/swift-ecore/documentation/ecore/incrementalevaluation/) describes.
 
 Changes must be made through the editing operations of `Resource`, such as `eSetWithChanges(objectId:feature:value:)`, so that they are observed.
 
@@ -118,7 +118,7 @@ swift-mtl generate template.mtl --model input.xmi --output generated/
 
 A configuration file keeps the behaviours of a project with the project. A command that accepts `--semantics`, and each command of `swift-ecore` that reads models and metamodels, reads the first file named `.swift-modelling.json` that it finds in the current directory or one of its parent directories, up to and including the first directory that contains `.git`, which is the root of the repository. `--config <file>` reads exactly the named file instead, and `--no-config` reads none; the two cannot be combined.
 
-The file holds a JSON object. Its keys are `semantics` (`standard` or `legacy`) and the names of the behaviour options without their leading `--`: `block-line-breaks`, `collection-parameters`, `check-let-types`, `cache-containers`, `collection-arguments`, `collection-kinds`, `single-value-collections`, `container-lookup`, `sequence-union`, `null-addition`, `text-form`, `dot-calls`, `collection-range-syntax`, `integer-division`, `bag-representation`, `container-scope`, `let-type-mismatches`, `unset-features` and `strict-aql`, `encoding` for the character encoding of source files (see Source File Encodings below), `output-encoding` for the character encoding of the files that the commands write (see Output File Encodings below), `km3-primitives` for the data types of KM3 metamodels (see Metamodels in KM3 below), and `package-name`, `ns-uri`, `ns-prefix`, `asdl-enumerations`, `langium-types` and `sdf3-labels` for metamodels imported from grammars (see Metamodel Formats below), and `level-crossing` and `ocl` for the multi-level models and Complete OCL documents that `swift-ecore` reads. Each value is the spelling of the option on the command line as a JSON string, except for `check-let-types`, `cache-containers`, `strict-aql` and `sdf3-labels`, which take `true` or `false`, `encoding` and `output-encoding`, which take the name or an alias of a supported encoding, such as `"ISO-8859-1"` or `"latin1"`, `package-name`, `ns-uri` and `ns-prefix`, which take any string, and `ocl`, which takes a JSON array of paths of Complete OCL documents or directories of them, each relative to the directory of the configuration file unless it is absolute. `km3-primitives` takes `"ecore"` or `"declared"`, `asdl-enumerations` `"all-nullary"` or `"never"`, and `langium-types` `"normal"` or `"strict"`. A key that does not apply to a command, such as `block-line-breaks` for `swift-atl parse`, is ignored. An unknown key, a value of the wrong JSON type or spelling, text that is not JSON, or JSON that is not an object stops the command with an error that names the file and, where it applies, the key, the value and the accepted values.
+The file holds a JSON object. Its keys are `semantics` (`standard` or `legacy`) and the names of the behaviour options without their leading `--`: `block-line-breaks`, `collection-parameters`, `check-let-types`, `cache-containers`, `collection-arguments`, `collection-kinds`, `single-value-collections`, `container-lookup`, `sequence-union`, `null-addition`, `text-form`, `dot-calls`, `collection-range-syntax`, `integer-division`, `bag-representation`, `sibling-rule-conflicts`, `sub-rule-precedence`, `abstract-rule-matching`, `abstract-leaf-rules`, `container-scope`, `let-type-mismatches`, `unset-features` and `strict-aql`, `encoding` for the character encoding of source files (see Source File Encodings below), `output-encoding` for the character encoding of the files that the commands write (see Output File Encodings below), `km3-primitives` for the data types of KM3 metamodels (see Metamodels in KM3 below), and `package-name`, `ns-uri`, `ns-prefix`, `asdl-enumerations`, `langium-types` and `sdf3-labels` for metamodels imported from grammars (see Metamodel Formats below), and `level-crossing` and `ocl` for the multi-level models and Complete OCL documents that `swift-ecore` reads. Each value is the spelling of the option on the command line as a JSON string, except for `check-let-types`, `cache-containers`, `strict-aql` and `sdf3-labels`, which take `true` or `false`, `encoding` and `output-encoding`, which take the name or an alias of a supported encoding, such as `"ISO-8859-1"` or `"latin1"`, `package-name`, `ns-uri` and `ns-prefix`, which take any string, and `ocl`, which takes a JSON array of paths of Complete OCL documents or directories of them, each relative to the directory of the configuration file unless it is absolute. `km3-primitives` takes `"ecore"` or `"declared"`, `asdl-enumerations` `"all-nullary"` or `"never"`, and `langium-types` `"normal"` or `"strict"`. A key that does not apply to a command, such as `block-line-breaks` for `swift-atl parse`, is ignored. An unknown key, a value of the wrong JSON type or spelling, text that is not JSON, or JSON that is not an object stops the command with an error that names the file and, where it applies, the key, the value and the accepted values.
 
 ```json
 {
@@ -157,6 +157,10 @@ Every key has a command-line option of the same name with the same values, and a
 | `collection-arguments`, `collection-kinds`, `single-value-collections`, `container-lookup`, `sequence-union`, `null-addition`, `text-form`, `dot-calls`, `strict-aql` | the options of the same names | the commands that honour `block-line-breaks`, and `swift-aql` `evaluate`, `query` |
 | `strict-aql` | `--strict-aql`, `--no-strict-aql` | also `swift-ecore validate` |
 | `collection-range-syntax`, `integer-division`, `bag-representation` | the options of the same names | the `swift-atl` commands apart from `check-compat` |
+| `sibling-rule-conflicts` | `--sibling-rule-conflicts <warning\|error>` | `swift-atl transform`, and `swift-atl generate` for a transformation given with `--transformations` |
+| `sub-rule-precedence` | `--sub-rule-precedence <eclipse\|extending-rule>` | `swift-atl transform`, and `swift-atl generate` for a transformation given with `--transformations` |
+| `abstract-rule-matching` | `--abstract-rule-matching <eclipse\|skip>` | `swift-atl transform`, and `swift-atl generate` for a transformation given with `--transformations` |
+| `abstract-leaf-rules` | `--abstract-leaf-rules <error\|ignore>` | `swift-atl transform`, and `swift-atl generate` for a transformation given with `--transformations` |
 | `let-type-mismatches` | `--let-type-mismatches` | `swift-mtl generate`, `swift-atl generate`, `swift-ecore generate` |
 | `unset-features` | `--unset-features` | the commands that honour `block-line-breaks`, `swift-atl` `transform`, `query`, `swift-aql` `evaluate`, `query`, and `swift-ecore genmodel` |
 | `encoding` | `--encoding <name>` | the commands that read source files or documents in text formats and the configuration file, including `swift-ecore` `convert`, `validate`, `inspect`, `compare`, `statistics`, `query`, `create` and `generate` |
@@ -165,6 +169,7 @@ Every key has a command-line option of the same name with the same values, and a
 | `level-crossing` | `--level-crossing <strict\|declared\|non-strict>` | `swift-ecore` `convert`, `validate`, `inspect` |
 | `ocl` | `--ocl <file.ocl>`, repeatable, also for a directory | `swift-ecore` `convert`, `validate`, `inspect`, `compare`, `statistics`, `query` |
 | `reference-style` | `--reference-style <encoded\|plain>` | `swift-ecore convert`, `swift-atl transform`, the `swift-epsilon` commands |
+| `document-uris` | `--document-uris <relative\|absolute>` | `swift-ecore convert`, `swift-atl transform`, the `swift-epsilon` commands, `swift-henshin apply`, `swift-xtend run` |
 | `code-style` | `--code-style <style>` | `swift-ecore generate`, `swift-atl generate`, `swift-mtl generate` with a template set |
 | `defaults`, `root-extends-class` | `--defaults <headless\|wizard>`, `--root-extends-class <name>` | `swift-ecore` `genmodel`, `generate`, `swift-atl generate` |
 | `operation-reflection`, `import-organizing` | `--operation-reflection` (`true`), `--no-operation-reflection` (`false`), and the same for `import-organizing` | `swift-ecore` `genmodel`, `generate`, `swift-atl generate` |
@@ -174,7 +179,7 @@ Every key has a command-line option of the same name with the same values, and a
 | `check-dangling` | `--check-dangling` (`true`), `--no-dangling-check` (`false`) | `swift-henshin` `apply`, `explore`, `analyse` |
 | `injective` | `--injective` (`true`), `--non-injective` (`false`) | `swift-henshin` `apply`, `explore` |
 
-`--config` and `--no-config` choose the file itself and have no key. Options that name the files of one run, such as `--metamodel`, `--output` or `--deep-view`, have no key. The `check-compat` commands, `swift-mtl parse` and `validate`, and `swift-henshin translate` read no configuration file, so their options, such as `--encoding`, apply only from the command line. The other commands of `swift-henshin` read it for `encoding`, `output-encoding`, `check-dangling` and `injective`. A `code-style` from the file is ignored where the option is rejected: for the language `genmodel` of `swift-atl generate`, for a template file of `swift-mtl generate`, and for a template set that offers no code styles, such as `swift`, `c` and `cpp`, so that one file serves every language. A style that a template set with code styles does not offer is an error, as for the option.
+`--config` and `--no-config` choose the file itself and have no key. Options that name the files of one run, such as `--metamodel`, `--output` or `--deep-view`, have no key. The `check-compat` commands, `swift-mtl parse` and `validate`, and `swift-henshin translate` read no configuration file, so their options, such as `--encoding`, apply only from the command line. The other commands of `swift-henshin` read it for `encoding`, `output-encoding`, `check-dangling`, `injective` and, for `apply`, `document-uris`. A `code-style` from the file is ignored where the option is rejected: for the language `genmodel` of `swift-atl generate`, for a template file of `swift-mtl generate`, and for a template set that offers no code styles, such as `swift`, `c` and `cpp`, so that one file serves every language. A style that a template set with code styles does not offer is an error, as for the option.
 
 #### Source File Encodings
 
@@ -258,7 +263,33 @@ The libraries keep the API of version 0.6, and with it the behaviour of version 
 - `ModellingCommandLine` offers the option groups `SemanticsOptions`, `MTLSemanticsOptions` and `ATLSemanticsOptions` for other command-line tools. `SemanticsOptions.settings(environment:currentDirectory:)` combines the command line, the environment variable and the configuration file into `SemanticsSettings`, which the option groups take in `mtlOptions(settings:)`, `atlOptions(settings:)` and `apply(to:settings:)`; `ModellingConfiguration` reads and finds configuration files. `ConfigurationFileOptions` offers `--config` and `--no-config` without a preset, for commands that choose no behaviours of the languages, and `MetamodelFormatOptions.ecoreLoadOptions(settings:encodingOptions:)` combines the metamodel formats and the encoding of a run with the configuration file.
 - `GenerationOptions` and `GenModelImportOptions` have a `containerLookupScope`, which the generation pipelines give the resource sets they create. It is `nil` by default, which leaves the resource sets without a configured scope.
 - `GenerationOptions.templateEncoding` and `GenerationStep.templateEncoding` name the encoding of the templates, and `GenModelImportOptions.transformationEncoding` that of a transformation that replaces the bundled one. They are `nil` by default, which reads UTF-8 with a fallback to ISO-8859-1; the warnings of the fallback are reported in `decodingWarnings` of `GenerationResult`, `GenerationStep.Result` and `GenModelResult`.
-- `ModellingCommandLine` offers `SourceEncodingOptions` for `--encoding`, `SourceFile` to read a source file in the chosen encoding, `OutputEncodingOptions` for `--output-encoding`, `OutputFile` to write a file or save a model in the chosen output encoding, and `FileDiagnosticReport` to write the warnings and errors of reading a file to standard error. `MetamodelRegistration.registerMetamodels(at:into:announcement:verbose:debug:options:diagnosticOutput:)` registers every root package of a metamodel file in any metamodel format, as `--metamodel` does, `KM3Options` offers `--km3-primitives`, `GrammarImportOptions` the options of grammar imports and `MetamodelFormatOptions` both together, `CompleteOCLOptions` offers `--ocl`, `LevelCrossingOptions` and `DeepViewOptions` offer `--level-crossing` and `--deep-view`, `MultiLevelSupport` reads multi-level models and their deep views, `ATLDeepViewHelpers` offers ATL transformations and queries the deep services on the objects of a view, `MetamodelRegistration.holdsMetamodel(at:registry:)` decides with the format registry whether a file is a metamodel, and `ModelFileFormat.detectedInstanceFormat(of:explicit:)` chooses the format in which a model is read, from its contents when its extension names no format.
+- `ModellingCommandLine` offers `SourceEncodingOptions` for `--encoding`, `SourceFile` to read a source file in the chosen encoding, `OutputEncodingOptions` for `--output-encoding`, `OutputFile` to write a file or save a model in the chosen output encoding, and to save the models of a command as their files together with `OutputModel`, each taking the location of its file so that models that refer to each other refer to each other at the files written, and `FileDiagnosticReport` to write the warnings and errors of reading a file to standard error. `MetamodelRegistration.registerMetamodels(at:into:announcement:verbose:debug:options:diagnosticOutput:)` registers every root package of a metamodel file in any metamodel format, as `--metamodel` does, `KM3Options` offers `--km3-primitives`, `GrammarImportOptions` the options of grammar imports and `MetamodelFormatOptions` both together, `CompleteOCLOptions` offers `--ocl`, `LevelCrossingOptions` and `DeepViewOptions` offer `--level-crossing` and `--deep-view`, `MultiLevelSupport` reads multi-level models and their deep views, `ATLDeepViewHelpers` offers ATL transformations and queries the deep services on the objects of a view, `MetamodelRegistration.holdsMetamodel(at:registry:)` decides with the format registry whether a file is a metamodel, and `ModelFileFormat.detectedInstanceFormat(of:explicit:)` chooses the format in which a model is read, from its contents when its extension names no format.
+
+## Related Documentation
+
+### Libraries
+
+- [swift-ecore](https://mipalgu.github.io/swift-ecore/) - EMF/Ecore metamodelling, OCL, generator models and multi-level modelling ([GitHub](https://github.com/mipalgu/swift-ecore))
+- [swift-aql](https://mipalgu.github.io/swift-aql/) - AQL model queries ([GitHub](https://github.com/mipalgu/swift-aql))
+- [swift-mtl](https://mipalgu.github.io/swift-mtl/) - MTL model-to-text generation ([GitHub](https://github.com/mipalgu/swift-mtl))
+- [swift-atl](https://mipalgu.github.io/swift-atl/) - ATL model transformations ([GitHub](https://github.com/mipalgu/swift-atl))
+- [swift-henshin](https://mipalgu.github.io/swift-henshin/) - Henshin graph transformation, critical pair analysis and state-space exploration ([GitHub](https://github.com/mipalgu/swift-henshin))
+- [swift-epsilon](https://mipalgu.github.io/swift-epsilon/) - Epsilon model management languages (EOL, EVL, ETL and EGL) ([GitHub](https://github.com/mipalgu/swift-epsilon))
+- [swift-xtend](https://mipalgu.github.io/swift-xtend/) - Xtend generators and transformations ([GitHub](https://github.com/mipalgu/swift-xtend))
+
+### Command-Line Tools
+
+- [swift-ecore](https://mipalgu.github.io/swift-modelling/documentation/swift_ecore/index.html) - Ecore metamodels and models
+- [swift-aql](https://mipalgu.github.io/swift-modelling/documentation/swift_aql/index.html) - AQL queries
+- [swift-mtl](https://mipalgu.github.io/swift-modelling/documentation/swift_mtl/index.html) - MTL templates and template sets
+- [swift-atl](https://mipalgu.github.io/swift-modelling/documentation/swift_atl/index.html) - ATL transformations, queries and generation
+- [swift-henshin](https://mipalgu.github.io/swift-modelling/documentation/swift_henshin/index.html) - Henshin graph transformations and their analysis
+- [swift-epsilon](https://mipalgu.github.io/swift-modelling/documentation/swift_epsilon/index.html) - Epsilon EOL, EVL, ETL and EGL programs
+- [swift-xtend](https://mipalgu.github.io/swift-modelling/documentation/swift_xtend/index.html) - Xtend methods and generators
+
+### Tutorials
+
+- <doc:Tutorials> - Step-by-step tutorials for every tool
 
 ## Topics
 

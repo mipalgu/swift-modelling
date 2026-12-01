@@ -1,4 +1,8 @@
-# swift-epsilon
+# ``swift_epsilon``
+
+@Metadata {
+    @DisplayName("swift-epsilon")
+}
 
 Run Epsilon programs, validations, transformations and templates against models from the command line.
 
@@ -48,12 +52,37 @@ Every command binds its models by name, as Epsilon does:
   (repeatable).
 - `-m, --metamodel <file.ecore>` - A metamodel of the models in any
   metamodel format, such as Ecore, JSON, KM3 or EMOF (repeatable).
+- `--document-uris <relative|absolute>` - How an XMI model that is
+  written refers to elements of other documents (default `relative`, or
+  the `document-uris` key of the configuration file).
 
 A model is read in the format of its extension (`xmi`, `json` or `uml`)
 or, for any other extension, of its contents, and a model that is
 written takes the format of the extension of its file. A model is never
 written unless `--target` or `--store` names it, and nothing is written
 when the run fails.
+
+A target or stored model that refers to elements of another model, such
+as a target note that refers to a task of a model read with `--model`,
+names that model relative to its own file: `../models/tasks.xmi#//@tasks.1`
+for a model in another directory, `tasks.xmi#//@tasks.1` for one beside
+it. The written model then holds no absolute path and loads again as
+long as the models keep their relative locations. `--document-uris
+absolute` writes the full URI of the other model instead, such as a
+`file:` URI. A URI that cannot be made relative, such as one on another
+drive, is written in full either way.
+
+The models of a run are written together: each written model takes the
+location of its file before any is written, so that models that refer
+to each other refer to each other at the files written. Storing a
+project and a note that refers to it in another directory, as in
+`--store Tasks=output/tasks.xmi --store Notes=output/notes.xmi`, writes
+a note that refers to `tasks.xmi#//@tasks.1` beside it, in either order,
+and so does a target that refers to a model stored with it. A model
+written to a file of its own alone is written exactly as before. Two
+models given the same file, and a model given the file of another
+model that is read but not stored, are errors, and then no model is
+written. Models may trade files, each stored in the file of the other.
 
 Each model read with `--model` is typed by the metamodels whose
 namespace URIs its file uses, and each target by the metamodels that no
@@ -295,7 +324,25 @@ swift-epsilon egl generate accounts.egx --model Bank=bank.xmi -m Bank.ecore \
     --output generated
 ```
 
-## See Also
+## Related Documentation
+
+### Library Documentation
+
+- [swift-epsilon](https://mipalgu.github.io/swift-epsilon/) - Epsilon model management languages (EOL, EVL, ETL and EGL) ([GitHub](https://github.com/mipalgu/swift-epsilon))
+- [EOL](https://mipalgu.github.io/swift-epsilon/documentation/eol/) - Programs in the Epsilon Object Language
+- [EVL](https://mipalgu.github.io/swift-epsilon/documentation/evl/) - Model validation with the Epsilon Validation Language
+- [ETL](https://mipalgu.github.io/swift-epsilon/documentation/etl/) - Model transformation with the Epsilon Transformation Language
+- [EGL](https://mipalgu.github.io/swift-epsilon/documentation/egl/) - Text generation with the Epsilon Generation Language and EGX
+
+### Tutorials
+
+- [All tutorials](https://mipalgu.github.io/swift-modelling/tutorials/tutorials/index.html)
+
+#### Epsilon Languages
+
+- [Querying and Validating Models with EOL and EVL](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/epsilon-01-eol-evl/index.html)
+- [Transforming Models and Generating Text with ETL and EGL](https://mipalgu.github.io/swift-modelling/tutorials/swiftmodelling/epsilon-02-etl-egl/index.html)
+
+### References
 
 - [Eclipse Epsilon](https://eclipse.dev/epsilon/)
-- [swift-epsilon](https://github.com/mipalgu/swift-epsilon)
