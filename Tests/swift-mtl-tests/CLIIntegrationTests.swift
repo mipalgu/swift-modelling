@@ -634,7 +634,7 @@ struct CLIIntegrationTests {
 
         // Then
         #expect(result.succeeded)
-        #expect(result.stdout.contains("0.8.1"))
+        #expect(result.stdout.contains("0.8.5"))
     }
 
     @Test("Generate help")
