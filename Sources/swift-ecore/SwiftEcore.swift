@@ -14,7 +14,7 @@ import ArgumentParser
 @main
 struct SwiftEcoreCommand: AsyncParsableCommand {
     /// The version that `--version` and the info command report.
-    static let versionNumber = "0.8.1"
+    static let versionNumber = "0.8.5"
 
     static let configuration = CommandConfiguration(
         commandName: "swift-ecore",
