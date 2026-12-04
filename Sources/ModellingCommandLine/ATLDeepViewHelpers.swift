@@ -175,7 +175,7 @@ public enum ATLDeepViewHelpers {
                 name: AQLMultiLevelServiceName.typeAtLevel, contextType: contextType,
                 parameterTypes: [TypeName.integer], returnType: TypeName.any
             ) { receiver, arguments in
-                guard let level = arguments.first.flatMap({ $0 as? Int }) else {
+                guard let level = levelArgument(in: arguments) else {
                     throw ArgumentError(helper: AQLMultiLevelServiceName.typeAtLevel, expected: "an Integer level")
                 }
                 guard let found = lookup(receiver, in: views) else { return nil }
@@ -205,6 +205,18 @@ public enum ATLDeepViewHelpers {
         ]
     }
 
+    /// The level that the arguments of a helper call give.
+    ///
+    /// A level is an integer of any Ecore integer type, such as an `ELong` that a model holds
+    /// or an `EBigInteger` within the range of `Int`, as `EcoreNumber.int(_:)` views it.
+    ///
+    /// - Parameter arguments: The arguments of the call, whose first one is the level.
+    /// - Returns: The level, or `nil` if there is no first argument, or it is no integer or is
+    ///   beyond the range of `Int`.
+    static func levelArgument(in arguments: [(any EcoreValue)?]) -> Int? {
+        arguments.first.flatMap { $0.flatMap(EcoreNumber.int) }
+    }
+
     /// The helpers on the types of the views.
     ///
     /// - Parameter views: The deep views of the multi-level models of a run.
@@ -228,7 +240,7 @@ public enum ATLDeepViewHelpers {
                 name: AQLMultiLevelServiceName.instancesAtLevel, contextType: contextType,
                 parameterTypes: [TypeName.integer], returnType: TypeName.sequence
             ) { receiver, arguments in
-                guard let level = arguments.first.flatMap({ $0 as? Int }) else {
+                guard let level = levelArgument(in: arguments) else {
                     throw ArgumentError(helper: AQLMultiLevelServiceName.instancesAtLevel, expected: "an Integer level")
                 }
                 return await instances(of: receiver, atLevel: level)

@@ -181,12 +181,23 @@ class AQLTypeWalker {
     }
 
     /// The static type of a literal value.
+    ///
+    /// An `Int` is an integer and a `Double` a real number, as the parser gives them. An
+    /// integer beyond the range of `Int` is an integer of arbitrary size, and a decimal number
+    /// is a decimal number of arbitrary precision, so that neither is narrowed to a fixed-width
+    /// type.
+    ///
+    /// - Parameter value: The value of the literal.
+    /// - Returns: The data type of a text, a truth value or a number, or
+    ///   ``StaticType/unknown`` for any other value.
     static func literalType(_ value: (any EcoreValue)?) -> StaticType {
         switch value {
         case is String: return .dataValue(CanonicalDataType.string.rawValue)
         case is Bool: return .dataValue(CanonicalDataType.boolean.rawValue)
         case is Int: return .dataValue(CanonicalDataType.integer32.rawValue)
         case is Double: return .dataValue(CanonicalDataType.real64.rawValue)
+        case is EBigInteger: return .dataValue(CanonicalDataType.bigInteger.rawValue)
+        case is EBigDecimal: return .dataValue(CanonicalDataType.decimal.rawValue)
         default: return .unknown
         }
     }

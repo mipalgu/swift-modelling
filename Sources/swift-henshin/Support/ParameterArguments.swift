@@ -31,10 +31,14 @@ struct ParameterTypeMismatch: Error, CustomStringConvertible {
 ///
 /// The value of a parameter whose declared type is an Ecore integer type is read as an
 /// integer, of a real type as a real number, of a Boolean type as `true` or `false`, and of a
-/// text type as the text as given. A parameter whose type is a class of the metamodels names
-/// an object of the model, by the value of its label attribute (such as its `name`) or by a
-/// fragment path such as `//@bins.0`. A parameter without a type takes the value as an
-/// integer, a real number or a Boolean value if it reads as one, and as text otherwise.
+/// text type as the text as given. An `EBigInteger` value is read as an `Int` if it lies
+/// within the range of `Int`, and an `EBigDecimal` value as a `Double` if the shortest decimal
+/// form of the `Double` denotes the written number; otherwise either keeps every digit. A
+/// parameter whose type is a class of the metamodels names an object of the model, by the
+/// value of its label attribute (such as its `name`) or by a fragment path such as
+/// `//@bins.0`. A parameter without a type takes the value as an
+/// integer of any size, a real number or a Boolean value if it reads as one, and as text
+/// otherwise.
 enum ParameterArguments {
     /// The family of `name=value` options for the input parameters of a unit.
     ///
@@ -70,6 +74,11 @@ enum ParameterArguments {
 
     /// Reads the text of a value of an Ecore data type.
     ///
+    /// An `EBigInteger` is an `Int` within the range of `Int` and an `EBigInteger` beyond it.
+    /// An `EBigDecimal` is read as ``decimal(_:)`` reads it: a `Double` if the shortest
+    /// decimal form of the `Double` denotes the written number, and an `EBigDecimal` that
+    /// keeps every digit otherwise.
+    ///
     /// - Parameters:
     ///   - text: The text of the value.
     ///   - type: The data type.
@@ -78,11 +87,17 @@ enum ParameterArguments {
     static func value(_ text: String, of type: EcoreDataType) throws -> any EcoreValue {
         let mismatch = ParameterTypeMismatch(typeName: type.rawValue)
         switch type {
-        case .eInt, .eIntegerObject, .eLong, .eLongObject, .eShort, .eShortObject, .eByte, .eByteObject, .eBigInteger:
+        case .eInt, .eIntegerObject, .eLong, .eLongObject, .eShort, .eShortObject, .eByte, .eByteObject:
             guard let value = Int(text) else { throw mismatch }
             return value
-        case .eDouble, .eDoubleObject, .eFloat, .eFloatObject, .eBigDecimal:
+        case .eBigInteger:
+            guard let value = integer(text) else { throw mismatch }
+            return value
+        case .eDouble, .eDoubleObject, .eFloat, .eFloatObject:
             guard let value = Double(text) else { throw mismatch }
+            return value
+        case .eBigDecimal:
+            guard let value = decimal(text) else { throw mismatch }
             return value
         case .eBoolean, .eBooleanObject:
             guard let value = boolean(text) else { throw mismatch }
@@ -95,13 +110,41 @@ enum ParameterArguments {
     /// Reads the text of a value of a parameter without a type.
     ///
     /// - Parameter text: The text of the value.
-    /// - Returns: An integer, a real number or a Boolean value if the text reads as one, and
-    ///   the text itself otherwise.
+    /// - Returns: An integer, as ``integer(_:)`` reads it, a real number or a Boolean value if
+    ///   the text reads as one, and the text itself otherwise.
     static func inferred(_ text: String) -> any EcoreValue {
-        if let integer = Int(text) { return integer }
+        if let integer = integer(text) { return integer }
         if let real = Double(text) { return real }
         if let truth = boolean(text) { return truth }
         return text
+    }
+
+    /// Reads an integer of any size.
+    ///
+    /// - Parameter text: The text.
+    /// - Returns: An `Int` if the integer is within its range, an `EBigInteger` with every
+    ///   digit if it is beyond it, or `nil` if the text is no integer.
+    static func integer(_ text: String) -> (any EcoreValue)? {
+        if let value = Int(text) { return value }
+        return EcoreNumber.bigInteger(parsing: text)
+    }
+
+    /// Reads a decimal number of any precision.
+    ///
+    /// The number is the `Double` that the text denotes if the shortest decimal form of that
+    /// `Double` denotes the same number as the text, so that `0.1` is the `Double` nearest to
+    /// one tenth. A number that the `Double` does not represent so, such as one with more
+    /// significant digits than a `Double` holds, is the `EBigDecimal` that the text denotes.
+    ///
+    /// - Parameter text: The text.
+    /// - Returns: The `Double` if its shortest decimal form denotes the written number or the
+    ///   text is no decimal numeral that an `EBigDecimal` holds, such as `1e400`; otherwise
+    ///   the `EBigDecimal` with every digit; `nil` if the text is no number.
+    static func decimal(_ text: String) -> (any EcoreValue)? {
+        let real = Double(text)
+        guard let exact = EcoreNumber.bigDecimal(parsing: text) else { return real }
+        guard let real else { return exact }
+        return EcoreNumber.bigDecimal(parsing: String(describing: real)) == exact ? real : exact
     }
 
     /// Reads a Boolean value.
