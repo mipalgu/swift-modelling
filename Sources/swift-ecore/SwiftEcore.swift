@@ -38,6 +38,8 @@ struct SwiftEcoreCommand: AsyncParsableCommand {
             ValidateCommand.self,
             InspectCommand.self,
             CompareCommand.self,
+            ComposeCommand.self,
+            RetypeCommand.self,
             StatisticsCommand.self,
             QueryCommand.self,
             ConvertCommand.self,
