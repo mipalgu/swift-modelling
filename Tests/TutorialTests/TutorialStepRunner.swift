@@ -64,6 +64,11 @@ struct ScriptRun: Sendable {
 /// test process follow. An installed release of a tool, for example from a package manager, can
 /// therefore neither shadow nor stand in for the tools of this build, while other commands that a
 /// tutorial uses, such as `java`, `jq` or `dot`, stay available.
+///
+/// The scripts sort and compare text in the collation of
+/// ``TutorialReplayConfiguration/collation``, whatever the locale of the test process, so that
+/// listings appear in the order that the tutorials document. The other categories of the locale
+/// stay as the test process has them.
 struct TutorialReplayEnvironment: Sendable {
     /// The shell that runs the scripts.
     let shell: String
@@ -77,14 +82,23 @@ struct TutorialReplayEnvironment: Sendable {
     /// The search path for the scripts.
     let searchPath: String
 
+    /// The environment variables of the scripts, apart from the log directory of the tools.
+    ///
+    /// They are those of the test process, with the search path ``searchPath`` and the locale
+    /// settings of ``localeSettings(inheriting:)``.
+    let scriptVariables: [String: String]
+
     /// The environment shared by the tests of this target, prepared once.
     static let shared = Result { try TutorialReplayEnvironment() }
 
-    /// Finds the shell and the build products, writes the wrappers and composes the search path.
+    /// Finds the shell and the build products, writes the wrappers and composes the search path
+    /// and the other environment variables of the scripts.
     ///
+    /// - Parameter parentEnvironment: The environment of the test process, which the scripts
+    ///   inherit with their own search path and locale; by default the environment of this process.
     /// - Throws: ``TutorialReplayError`` if no shell exists, ``TestError`` if the build products
     ///   cannot be found, or an error if the wrappers cannot be written.
-    init() throws {
+    init(parentEnvironment: [String: String] = ProcessInfo.processInfo.environment) throws {
         guard TutorialReplayConfiguration.canReplayShellScripts else { throw TutorialReplayError.unsupportedPlatform }
         guard
             let shell = TutorialReplayConfiguration.shellCandidates.first(where: {
@@ -97,9 +111,40 @@ struct TutorialReplayEnvironment: Sendable {
             .appendingPathComponent(TutorialReplayConfiguration.workingDirectoryName)
             .appendingPathComponent(TutorialReplayConfiguration.toolsDirectoryName + "-" + UUID().uuidString)
         try Self.writeWrappers(in: toolsDirectory, products: productsDirectory, shell: shell)
-        let inherited = (ProcessInfo.processInfo.environment[TutorialReplayConfiguration.searchPathVariable] ?? "")
+        let inherited = (parentEnvironment[TutorialReplayConfiguration.searchPathVariable] ?? "")
             .split(separator: TutorialReplayConfiguration.searchPathSeparator).map(String.init)
         searchPath = Self.searchPath(tools: toolsDirectory.path, products: productsDirectory.path, inherited: inherited)
+        var variables = parentEnvironment
+        variables[TutorialReplayConfiguration.searchPathVariable] = searchPath
+        for (name, value) in Self.localeSettings(inheriting: parentEnvironment) {
+            variables[name] = value
+        }
+        scriptVariables = variables
+    }
+
+    /// The locale variables that give the scripts the collation of
+    /// ``TutorialReplayConfiguration/collation`` and otherwise the locale of the test process.
+    ///
+    /// The collation variable ``TutorialReplayConfiguration/collationVariable`` is set. The
+    /// variable ``TutorialReplayConfiguration/overridingLocaleVariable`` would override it, so when
+    /// the test process sets that variable, it is removed and its value moves to
+    /// ``TutorialReplayConfiguration/defaultLocaleVariable``, together with the removal of the
+    /// variables of single categories that it overrode. Every category other than the collation
+    /// therefore keeps the locale that it has in the test process.
+    ///
+    /// - Parameter parent: The environment of the test process.
+    /// - Returns: The locale variables to set, and those to remove with a value of `nil`.
+    static func localeSettings(inheriting parent: [String: String]) -> [String: String?] {
+        var settings: [String: String?] = [:]
+        let overriding = TutorialReplayConfiguration.overridingLocaleVariable
+        if let locale = parent[overriding], !locale.isEmpty {
+            for name in parent.keys where name.hasPrefix(TutorialReplayConfiguration.localeCategoryPrefix) {
+                settings[name] = .some(nil)
+            }
+            settings[TutorialReplayConfiguration.defaultLocaleVariable] = locale
+        }
+        settings[TutorialReplayConfiguration.collationVariable] = TutorialReplayConfiguration.collation
+        return settings
     }
 
     /// Writes a wrapper for every tool that the products directory holds and a stand-in for every other tool.
@@ -211,7 +256,8 @@ struct TutorialReplayEnvironment: Sendable {
     ///
     /// The shell runs in a process group of its own, so that stopping it after
     /// ``TutorialReplayConfiguration/stepTimeout`` also stops the commands it started. Standard
-    /// input is empty.
+    /// input is empty. The shell gets the variables of ``scriptVariables`` together with the log
+    /// directory of the tools.
     ///
     /// - Parameters:
     ///   - script: The script to run.
@@ -229,10 +275,12 @@ struct TutorialReplayEnvironment: Sendable {
         #else
             var options = PlatformOptions()
             options.processGroupID = 0
-            let environment = Environment.inherit.updating([
-                Environment.Key(stringLiteral: TutorialReplayConfiguration.searchPathVariable): searchPath,
-                Environment.Key(stringLiteral: TutorialReplayConfiguration.toolLogVariable): toolLog.path,
-            ])
+            var variables: [Environment.Key: String] = [:]
+            for (name, value) in scriptVariables {
+                variables[Environment.Key(stringLiteral: name)] = value
+            }
+            variables[Environment.Key(stringLiteral: TutorialReplayConfiguration.toolLogVariable)] = toolLog.path
+            let environment = Environment.custom(variables)
             let result = try await withProcessSlot {
                 try await Subprocess.run(
                     .path(FilePath(shell)),

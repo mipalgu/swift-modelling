@@ -276,6 +276,28 @@ enum TutorialReplayConfiguration {
     /// The separator of the directories of the search path.
     static let searchPathSeparator: Character = ":"
 
+    // MARK: - Locale
+
+    /// The environment variable that sets how the scripts sort and compare text.
+    static let collationVariable = "LC_COLLATE"
+
+    /// The collation in which the scripts run: the byte order of the text, in which the tutorials
+    /// document listings and other sorted output.
+    ///
+    /// Only the collation is fixed. The other categories of the locale, such as the character
+    /// encoding, stay as the test process has them, so that a step writes UTF-8 text in its
+    /// output with the encoding of the test process, in which the expected output is compared.
+    static let collation = "C"
+
+    /// The environment variable that, when set, overrides every category of the locale.
+    static let overridingLocaleVariable = "LC_ALL"
+
+    /// The environment variable that sets the locale of every category that no other variable sets.
+    static let defaultLocaleVariable = "LANG"
+
+    /// The prefix of the environment variables that set single categories of the locale.
+    static let localeCategoryPrefix = "LC_"
+
     /// The languages of fenced code blocks whose lines are shell commands.
     static let shellLanguages: Set<String> = ["bash", "sh", "shell", "zsh", "console", "shell-session"]
 
