@@ -44,7 +44,14 @@ struct GenerateCommand: AsyncParsableCommand {
             An Ecore model given for a template language is imported with the generator model \
             defaults of the headless Eclipse generator. --defaults wizard gives the settings of \
             the interactive Eclipse wizard instead, and --root-extends-class, --operation-reflection \
-            and --import-organizing (or their --no- forms) override single settings.
+            and --import-organizing (or their --no- forms) override single settings. The Ecore \
+            files that it refers to, such as base.ecore in base.ecore#//Named, are imported \
+            with it, so that the generated code refers to their supertypes and types. For c, \
+            cpp, java and swift, code is generated for their packages as well, so that the \
+            output is complete; --no-\(ReferencedPackagesOptions.optionName) generates only \
+            the packages of the given file, whose code still refers to the others. The \
+            verification languages (alloy, eventb, lean, tla) always generate only the packages \
+            of the given file.
 
             Code styles of the template sets (--code-style): \(CodeStyleOptions.bundledStyleList())
 
@@ -151,6 +158,12 @@ struct GenerateCommand: AsyncParsableCommand {
 
     /// The character encoding of the generated files.
     @OptionGroup var outputEncodingOptions: OutputEncodingOptions
+
+    /// The files that stand for URIs, and whether documents that remote URIs name are read.
+    @OptionGroup var referenceOptions: ReferenceResolutionOptions
+
+    /// Whether code is generated for the packages of the Ecore files that the model refers to.
+    @OptionGroup var referencedPackages: ReferencedPackagesOptions
 
     /// Directories whose template files replace the bundled templates.
     @Option(
@@ -261,6 +274,8 @@ struct GenerateCommand: AsyncParsableCommand {
         genModelDefaults.apply(to: &importOptions, settings: settings)
         unsetFeatureOptions.apply(to: &importOptions, settings: settings)
         settings.apply(to: &importOptions)
+        importOptions.uriMap = referenceOptions.uriMap.uriMap
+        referencedPackages.apply(to: &importOptions)
         let bar = GenerationProgressBar(verbose: verbose)
         if verbose {
             print("Generating \(language) code from: \(input.path)")
@@ -313,4 +328,13 @@ struct GenerateCommand: AsyncParsableCommand {
         }
         return count
     }
+}
+
+extension GenerateCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options that the command declares, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { referenceOptions }
 }

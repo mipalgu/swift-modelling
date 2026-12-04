@@ -65,6 +65,8 @@ final class ModelWorkspace {
         }
         let resourceSet = configuration.settings.makeResourceSet()
         var metamodels: [EPackage] = []
+        await MetamodelRegistration.mapNamespaceURIs(
+            of: configuration.metamodels, in: resourceSet, options: configuration.metamodelLoadOptions)
         for path in configuration.metamodels {
             log("Loading metamodel \(path)")
             let packages = try await MetamodelRegistration.registerMetamodels(

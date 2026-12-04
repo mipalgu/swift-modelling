@@ -318,6 +318,17 @@ public struct TemplateSetDescriptor: Codable, Sendable, Equatable {
     /// if the set imports no shared modules.
     public var imports: [String]
 
+    /// Whether the set generates code for the packages of the Ecore models that a model refers to.
+    ///
+    /// An Ecore model that refers to another, such as a class that extends `Named` of
+    /// `base.ecore#//Named`, is imported together with the packages of that model. A set whose
+    /// output for one package refers to the output for another, such as the Java, C, C++ and
+    /// Swift sets, generates code for those packages too, so that the output is complete; this
+    /// is the default. A set whose modules stand alone, such as the verification sets, sets
+    /// `generatesReferencedPackages` to `false` in its descriptor and generates only the
+    /// packages of the model it is given.
+    public var generatesReferencedPackages: Bool
+
     /// The names of the code styles, sorted.
     public var styleNames: [String] { styles.keys.sorted() }
 
@@ -337,12 +348,16 @@ public struct TemplateSetDescriptor: Codable, Sendable, Equatable {
     ///   - styles: The code styles by name.
     ///   - defaultStyle: The name of the style that applies by default.
     ///   - imports: The directories, relative to the set, whose modules the set imports.
+    ///   - generatesReferencedPackages: Whether the set generates code for the packages of the
+    ///     Ecore models that a model refers to (default `true`).
     public init(
         name: String, summary: String? = nil, mainModule: String, mainTemplate: String,
         fileCountTemplate: String? = nil, modelTemplate: String? = nil, modelFileCountTemplate: String? = nil,
         dataModels: [DataModel] = [], layout: Layout = Layout(), options: Options = Options(),
-        styles: [String: Style] = [:], defaultStyle: String? = nil, imports: [String] = []
+        styles: [String: Style] = [:], defaultStyle: String? = nil, imports: [String] = [],
+        generatesReferencedPackages: Bool = true
     ) {
+        self.generatesReferencedPackages = generatesReferencedPackages
         self.name = name
         self.summary = summary
         self.mainModule = mainModule
@@ -374,6 +389,8 @@ public struct TemplateSetDescriptor: Codable, Sendable, Equatable {
         styles = try container.decodeIfPresent([String: Style].self, forKey: .styles) ?? [:]
         defaultStyle = try container.decodeIfPresent(String.self, forKey: .defaultStyle)
         imports = try container.decodeIfPresent([String].self, forKey: .imports) ?? []
+        generatesReferencedPackages =
+            try container.decodeIfPresent(Bool.self, forKey: .generatesReferencedPackages) ?? true
         if let defaultStyle, styles[defaultStyle] == nil {
             throw DecodingError.dataCorruptedError(
                 forKey: .defaultStyle, in: container,

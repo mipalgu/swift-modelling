@@ -88,7 +88,9 @@ struct ModelLoader {
         }
         let resourceSet = settings.makeResourceSet()
         await MultiLevelSupport.registerFormats()
-        for metamodel in try await effectiveMetamodels(for: models) {
+        let metamodels = try await effectiveMetamodels(for: models)
+        await MetamodelRegistration.mapNamespaceURIs(of: metamodels, in: resourceSet, options: metamodelOptions)
+        for metamodel in metamodels {
             try await MetamodelRegistration.registerMetamodel(at: metamodel, into: resourceSet, options: metamodelOptions)
         }
         var loaded: [LoadedModel] = []
@@ -98,8 +100,7 @@ struct ModelLoader {
             if await MetamodelRegistration.holdsMetamodel(at: path) {
                 let package = try await MetamodelRegistration.registerMetamodel(
                     at: path, into: resourceSet, options: metamodelOptions)
-                resource = await resourceSet.createResource(uri: url.absoluteString)
-                await resource.add(package)
+                resource = await MetamodelRegistration.modelResource(at: path, holding: package, in: resourceSet)
             } else {
                 let format = try ModelFileFormat.detectedInstanceFormat(of: url)
                 if format != .metadepth, MultiLevelSupport.holdsLinguisticInstances(url) {

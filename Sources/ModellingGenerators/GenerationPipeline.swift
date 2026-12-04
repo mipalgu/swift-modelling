@@ -36,6 +36,17 @@ public enum GenerationPipeline {
     /// generator model. The generator model refers to the source models by relative
     /// locations, so the files should stay where they are relative to the output.
     ///
+    /// An Ecore model that refers to another, such as a class that extends `Named` of
+    /// `base.ecore#//Named`, loads that model as well, and every model loaded in this way
+    /// contributes its packages after the source models, so that the generator model describes
+    /// the supertypes and types of the source models. The Ecore metamodel itself is never
+    /// imported in this way. With ``GenModelImportOptions/includesReferencedPackages`` turned
+    /// off, the packages of the referenced models belong to a second generator model in the
+    /// same document instead, which the first lists as its used generator packages, after any
+    /// that the transformation lists already. A
+    /// reference by namespace URI between the source models resolves whatever their order, and
+    /// ``GenModelImportOptions/uriMap`` names the documents that stand for other URIs.
+    ///
     /// The model project is the option ``GenModelImportOptions/modelProject`` if given,
     /// otherwise the parent directory of the first source model when that lives in a
     /// directory named `model`, otherwise the name of the first root package.
@@ -82,25 +93,46 @@ public enum GenerationPipeline {
             generatorMetamodel: generatorMetamodel, replacement: options.transformation,
             atlOptions: options.atlOptions, encoding: options.transformationEncoding)
 
+        for (uri, location) in options.uriMap { await resourceSet.mapURI(from: uri, to: location) }
+        await resourceSet.mapNamespaceURIs(ofMetamodelsAt: sources)
         var loaded: [(url: URL, resource: Resource, package: EPackage)] = []
         for url in sources {
             progress("Loading \(url.lastPathComponent)")
             loaded.append(try await loadSource(url, into: resourceSet))
         }
+        let referenced = await referencedSources(of: loaded.map(\.resource), in: resourceSet)
+        let groups = (options.includesReferencedPackages ? [loaded + referenced] : [loaded, referenced])
+            .filter { !$0.isEmpty }
 
         let target = await resourceSet.createResource(uri: output.absoluteString)
-        let parameters = GenModelTransformation.parameters(
-            options: options,
-            modelProject: modelProject(for: first, options: options),
-            modelName: modelName(forOutput: output),
-            foreignModels: sources.map { URIReference.relativise($0.absoluteString, against: output.absoluteString) })
-        for (index, source) in loaded.enumerated() {
-            progress("Transforming \(source.url.lastPathComponent) (\(index + 1) of \(loaded.count))")
-            try await transformation.run(
-                source: source.resource, target: target, parameters: parameters,
-                unsetFeatureReads: options.unsetFeatureReads)
+        let total = loaded.count + referenced.count
+        var transformed = 0
+        var models: [[DynamicEObject]] = []
+        for group in groups {
+            let parameters = GenModelTransformation.parameters(
+                options: options,
+                modelProject: modelProject(for: first, options: options),
+                modelName: modelName(forOutput: output),
+                foreignModels: group.map { URIReference.relativise($0.url.absoluteString, against: output.absoluteString) })
+            let before = await genModels(in: target).count
+            for source in group {
+                transformed += 1
+                progress("Transforming \(source.url.lastPathComponent) (\(transformed) of \(total))")
+                try await transformation.run(
+                    source: source.resource, target: target, parameters: parameters,
+                    unsetFeatureReads: options.unsetFeatureReads)
+            }
+            models.append(Array(await genModels(in: target).dropFirst(before)))
         }
-        try await mergeGenModels(in: target)
+        var merged: [DynamicEObject] = []
+        for group in models { merged.append(try await mergeGenModels(group, in: target)) }
+        if merged.count > 1 {
+            let feature = GenModelConstants.FeatureName.usedGenPackages
+            let existing = await target.eGet(objectId: merged[0].id, feature: feature).map(identifiers(in:)) ?? []
+            let used = await target.eGet(objectId: merged[1].id, feature: GenModelConstants.FeatureName.genPackages)
+            let added = (used.map(identifiers(in:)) ?? []).filter { !existing.contains($0) }
+            _ = await target.eSet(objectId: merged[0].id, feature: feature, value: existing + added)
+        }
 
         progress("Completing the generator model")
         var complianceLevel = options.complianceLevel
@@ -222,10 +254,51 @@ public enum GenerationPipeline {
         }
     }
 
-    /// Moves the packages of every further generator model into the first and discards the rest.
-    private static func mergeGenModels(in target: Resource) async throws {
-        let models = await target.getRootObjects().compactMap { $0 as? DynamicEObject }
+    /// The Ecore models that the source models refer to and that were loaded with them.
+    ///
+    /// A model is one of them if its resource holds a package as its first root object and is
+    /// not a source model. Models of the Ecore metamodel itself and of the generator metamodel
+    /// are left out, as their generator packages are those of the frameworks.
+    ///
+    /// - Parameters:
+    ///   - sources: The resources of the source models.
+    ///   - resourceSet: The resource set into which the source models were loaded.
+    /// - Returns: The referenced models, in the order in which they were loaded.
+    private static func referencedSources(of sources: [Resource], in resourceSet: ResourceSet) async
+        -> [(url: URL, resource: Resource, package: EPackage)]
+    {
+        let given = Set(sources.map(ObjectIdentifier.init))
+        let frameworks: Set<String> = [EcorePackage.nsURI, GenModelConstants.nsURI]
+        var referenced: [(url: URL, resource: Resource, package: EPackage)] = []
+        for resource in await resourceSet.getResources() where !given.contains(ObjectIdentifier(resource)) {
+            guard let package = await resource.getRootObjects().first as? EPackage,
+                !frameworks.contains(package.nsURI), let url = URL(string: resource.uri), url.isFileURL
+            else { continue }
+            referenced.append((url, resource, package))
+        }
+        return referenced
+    }
+
+    /// The generator models among the root objects of a resource, in order.
+    ///
+    /// - Parameter target: The resource that the transformation writes to.
+    /// - Returns: The root objects that are generator models.
+    private static func genModels(in target: Resource) async -> [DynamicEObject] {
+        await target.getRootObjects().compactMap { $0 as? DynamicEObject }
             .filter { $0.eClass.name == GenModelConstants.ClassName.genModel }
+    }
+
+    /// Moves the packages of every further generator model of a group into the first and
+    /// discards the rest.
+    ///
+    /// - Parameters:
+    ///   - models: The generator models that the transformation wrote for a group of source
+    ///     models, in order.
+    ///   - target: The resource that holds them.
+    /// - Returns: The first generator model, which holds the packages of all of them.
+    /// - Throws: ``GenerationError/transformationFailed(_:)`` if the group has no generator model.
+    @discardableResult
+    private static func mergeGenModels(_ models: [DynamicEObject], in target: Resource) async throws -> DynamicEObject {
         guard let primary = models.first else {
             throw GenerationError.transformationFailed("the transformation produced no generator model")
         }
@@ -240,6 +313,7 @@ public enum GenerationPipeline {
         if models.count > 1 {
             _ = await target.eSet(objectId: primary.id, feature: feature, value: packages)
         }
+        return primary
     }
 
     private static func identifiers(in value: any EcoreValue) -> [EUUID] {

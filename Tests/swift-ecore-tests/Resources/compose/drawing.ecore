@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore" name="drawing" nsURI="http://example.org/drawing" nsPrefix="drawing">
+  <eClassifiers xsi:type="ecore:EClass" name="Drawing" eSuperTypes="base.ecore#//Named">
+    <eStructuralFeatures xsi:type="ecore:EReference" name="shapes" upperBound="-1" eType="ecore:EClass shapes.ecore#//Shape"
+        containment="true" eOpposite="shapes.ecore#//Shape/drawing"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="selected" eType="ecore:EClass shapes.ecore#//Shape"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="background" eType="ecore:EEnum shapes.ecore#//Colour"
+        defaultValueLiteral="blue"/>
+  </eClassifiers>
+</ecore:EPackage>

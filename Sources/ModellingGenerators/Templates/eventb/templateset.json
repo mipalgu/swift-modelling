@@ -9,5 +9,6 @@
   "imports": ["../verification"],
   "options": {
     "lineDelimiter": "\n"
-  }
+  },
+  "generatesReferencedPackages": false
 }

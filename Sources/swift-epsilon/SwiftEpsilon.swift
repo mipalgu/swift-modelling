@@ -85,6 +85,11 @@ struct SwiftEpsilonCommand: AsyncParsableCommand {
         a source file has syntax errors or the program raises an error, and with status 64 \
         if the command line is not valid. Errors and warnings are written to standard error.
         """
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }
 
 /// The command group of the Epsilon Object Language.

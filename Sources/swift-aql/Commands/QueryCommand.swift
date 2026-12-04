@@ -84,3 +84,12 @@ struct QueryCommand: AsyncParsableCommand {
         print(try await EvaluationRun(models: [model], source: source, options: evaluationOptions).output())
     }
 }
+
+extension QueryCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options of the evaluation options of the command, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { evaluationOptions.formatOptions.resolution }
+}

@@ -7,6 +7,7 @@
 //
 
 import ArgumentParser
+import ModellingCommandLine
 
 /// The main entry point for the swift-atl command-line tool.
 ///
@@ -90,4 +91,9 @@ struct SwiftATLCommand: AsyncParsableCommand {
         ],
         defaultSubcommand: nil
     )
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

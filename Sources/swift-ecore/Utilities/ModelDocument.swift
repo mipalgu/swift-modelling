@@ -118,7 +118,7 @@ struct ModelDocument: Sendable {
         if linguistic { await MultiLevelSupport.registerLinguisticMetamodel(in: resourceSet) }
         let options = ModelIO.LoadOptions(requiresMetamodel: requiresMetamodel, ecoreLoadOptions: ecoreLoadOptions)
         let loaded = try await ModelIO.load(url: url, format: format, resourceSet: resourceSet, options: options)
-        try DocumentError.report(await loaded.resource.loadDiagnostics, file: path)
+        try DocumentError.report(await loaded.resource.loadDiagnostics, file: path, verbose: verbose)
         var packages = loaded.packages
         if !completeOCL.isEmpty && !metamodelOptions.isGiven {
             packages = try await MetamodelRegistration.applyCompleteOCL(
@@ -190,9 +190,11 @@ enum DocumentError: Error, LocalizedError, Equatable {
     /// - Parameters:
     ///   - diagnostics: The diagnostics of reading the file.
     ///   - path: The path of the file, as given on the command line.
+    ///   - verbose: Whether the details of each diagnostic follow it, such as each reference
+    ///     that a warning about an unresolved document stands for (default `false`).
     /// - Throws: ``unreadable(_:errors:)`` if a diagnostic is an error.
-    static func report(_ diagnostics: [SourceDiagnostic], file path: String) throws {
-        FileDiagnosticReport.write(diagnostics, file: path)
+    static func report(_ diagnostics: [SourceDiagnostic], file path: String, verbose: Bool = false) throws {
+        FileDiagnosticReport.write(diagnostics, file: path, verbose: verbose, to: FileDiagnosticReport.writeToStandardError)
         let errors = diagnostics.filter { $0.severity == .error }.count
         guard errors == 0 else { throw unreadable(path, errors: errors) }
     }

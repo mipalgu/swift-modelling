@@ -33,8 +33,10 @@ public struct MetamodelOptions: ParsableArguments, Sendable {
         registered under its namespace URI, so the model is read with the classes and data types \
         it defines and written with package-qualified classes and typed references. A root \
         package without a namespace URI is loaded with a warning; it is registered under its \
-        name if it comes from KM3, which has no namespaces. Without a metamodel, classes are \
-        inferred from the document.
+        name if it comes from KM3, which has no namespaces. The metamodel files of a command \
+        form one metamodel: a file that another refers to, such as base.ecore in \
+        base.ecore#//Named, is loaded once and registered as well. Without a metamodel, classes \
+        are inferred from the document.
         """
 
     /// The formats in which a metamodel is read, as ``effect`` lists them.

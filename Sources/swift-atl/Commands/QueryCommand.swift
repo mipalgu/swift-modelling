@@ -286,19 +286,27 @@ struct QueryCommand: AsyncParsableCommand, ATLSourceReading {
 
     /// Loads the metamodels given with `--metamodel`.
     ///
-    /// Each file binds its first root package.
+    /// Each file binds its first root package. The files are loaded into one resource set, so
+    /// that the classes of one file keep their identity in the files that refer to them.
     ///
     /// - Parameter options: The options with which the files are read, such as those of KM3.
     /// - Returns: The packages indexed by the metamodel name they are bound to, in command line order.
     /// - Throws: An error if a file cannot be loaded.
     private func metamodelPackages(options: EcoreLoadOptions) async throws -> OrderedDictionary<String, EPackage> {
         var packages: OrderedDictionary<String, EPackage> = [:]
+        let resourceSet = ResourceSet()
+        await MetamodelRegistration.mapNamespaceURIs(
+            of: metamodel.map { Self.split($0).1 }, in: resourceSet, options: options)
         for argument in metamodel {
             let (name, path) = Self.split(argument)
             guard FileManager.default.fileExists(atPath: path) else {
                 throw TransformationError.modelFileNotFound(path)
             }
-            guard let package = try await MetamodelRegistration.loadPackages(at: path, options: options).first else {
+            guard
+                let package = try await MetamodelRegistration.loadPackages(
+                    at: path, in: resourceSet, options: options
+                ).first
+            else {
                 continue
             }
             packages[name ?? package.name] = package
@@ -389,4 +397,13 @@ struct QueryCommand: AsyncParsableCommand, ATLSourceReading {
     private func writeError(_ message: String) {
         StandardStreams.writeToStandardError(message + "\n")
     }
+}
+
+extension QueryCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options of the metamodel options of the command, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { formatOptions.resolution }
 }

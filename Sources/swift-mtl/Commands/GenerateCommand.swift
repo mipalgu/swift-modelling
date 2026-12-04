@@ -548,6 +548,9 @@ struct GenerateCommand: AsyncParsableCommand {
             for (index, modelPath) in model.enumerated() where await MetamodelRegistration.holdsMetamodel(at: modelPath) {
                 metamodelModels.insert(index)
             }
+            await MetamodelRegistration.mapNamespaceURIs(
+                of: metamodel + model.indices.filter(metamodelModels.contains).map { model[$0] }, in: resourceSet,
+                options: metamodelOptions)
             for metamodelPath in metamodel {
                 try await MetamodelRegistration.registerMetamodel(
                     at: metamodelPath, into: resourceSet,
@@ -560,8 +563,8 @@ struct GenerateCommand: AsyncParsableCommand {
                     announcement: MetamodelRole.registeredAndInput.announcement, verbose: verbose,
                     debug: debugOptions.debug, options: metamodelOptions)
                 let modelURL = URL(fileURLWithPath: modelPath)
-                let resource = await resourceSet.createResource(uri: modelURL.absoluteString)
-                await resource.add(package)
+                let resource = await MetamodelRegistration.modelResource(
+                    at: modelPath, holding: package, in: resourceSet)
                 inputs.models[modelURL.deletingPathExtension().lastPathComponent] = resource
                 rootObjectsByModel[index] = await resource.getRootObjects()
             }
@@ -746,4 +749,13 @@ struct FileState: Equatable, Sendable {
         modificationDate = attributes?[.modificationDate] as? Date
         size = (attributes?[.size] as? NSNumber)?.uint64Value
     }
+}
+
+extension GenerateCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options of the metamodel options of the command, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { formatOptions.resolution }
 }

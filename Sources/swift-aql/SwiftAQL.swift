@@ -70,4 +70,9 @@ struct SwiftAQLCommand: AsyncParsableCommand {
         their class name followed by their name in parentheses, such as Employee(Alice Smith), \
         collections in square brackets, and an undefined value as null.
         """
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

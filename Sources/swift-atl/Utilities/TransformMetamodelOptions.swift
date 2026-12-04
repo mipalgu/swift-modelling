@@ -197,7 +197,9 @@ struct TransformMetamodelOptions: ParsableArguments {
     /// Binds the metamodels of a module to the files given on the command line.
     ///
     /// Each file is loaded once, and every model alias whose metamodel it binds receives its first
-    /// root package; a root package without a namespace URI is reported on standard error. When
+    /// root package; a root package without a namespace URI is reported on standard error. The
+    /// files are loaded into one resource set, so that a class of one file that extends or uses a
+    /// class of another keeps the identity of that class. When
     /// `requiresAll` is `true`, every other metamodel must already be bound by a directive to a
     /// package that defines classifiers.
     ///
@@ -216,8 +218,12 @@ struct TransformMetamodelOptions: ParsableArguments {
     ) async throws -> ATLModule {
         let files = try files(for: module)
         var packages: [String: EPackage] = [:]
+        let resourceSet = ResourceSet()
+        await MetamodelRegistration.mapNamespaceURIs(of: Array(OrderedSet(files.values)), in: resourceSet, options: options)
         for path in OrderedSet(files.values) {
-            packages[path] = try await MetamodelRegistration.loadPackages(at: path, options: options).first
+            packages[path] = try await MetamodelRegistration.loadPackages(
+                at: path, in: resourceSet, options: options
+            ).first
         }
         if verbose {
             for (name, path) in files {

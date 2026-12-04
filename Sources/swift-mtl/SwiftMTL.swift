@@ -7,6 +7,7 @@
 //
 
 import ArgumentParser
+import ModellingCommandLine
 
 /// The main entry point for the swift-mtl command-line tool.
 ///
@@ -64,4 +65,9 @@ struct SwiftMTLCommand: AsyncParsableCommand {
         ],
         defaultSubcommand: GenerateCommand.self
     )
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

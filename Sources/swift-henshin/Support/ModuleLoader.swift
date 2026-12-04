@@ -113,6 +113,9 @@ struct ModuleLoader {
     /// The log of progress and warnings.
     let log: Log
 
+    /// The options with which the metamodels are read, such as the mappings of `--uri-map`.
+    let options: EcoreLoadOptions
+
     /// The namespace URI of the Ecore metamodel, whose package is not a metamodel of a module.
     static let ecoreNamespace = "http://www.eclipse.org/emf/2002/Ecore"
 
@@ -122,10 +125,12 @@ struct ModuleLoader {
     ///   - metamodels: The paths of the metamodels given on the command line.
     ///   - encoding: The encoding of Henshin Text documents, or `nil` to detect it.
     ///   - log: The log of progress and warnings.
-    nonisolated init(metamodels: [String], encoding: TextEncoding?, log: Log) {
+    ///   - options: The options with which the metamodels are read (default options).
+    nonisolated init(metamodels: [String], encoding: TextEncoding?, log: Log, options: EcoreLoadOptions = EcoreLoadOptions()) {
         self.metamodels = metamodels
         self.encoding = encoding
         self.log = log
+        self.options = options
     }
 
     /// Reads a module, reporting the problems of a Henshin Text document rather than
@@ -143,10 +148,11 @@ struct ModuleLoader {
         guard FileManager.default.fileExists(atPath: path) else { throw SwiftHenshinError.fileNotFound(path) }
         guard let format = ModuleFormat(path: path) else { throw SwiftHenshinError.unknownModuleFormat(path) }
         let resourceSet = ResourceSet()
+        await MetamodelRegistration.mapNamespaceURIs(of: metamodels, in: resourceSet, options: options)
         for metamodel in metamodels {
             log.progress("registering the metamodel \(metamodel)")
             try await MetamodelRegistration.registerMetamodels(
-                at: metamodel, into: resourceSet, diagnosticOutput: log.write)
+                at: metamodel, into: resourceSet, options: options, diagnosticOutput: log.write)
         }
         let url = URL(fileURLWithPath: path)
         log.progress("reading the module \(path)")

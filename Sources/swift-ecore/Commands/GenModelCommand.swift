@@ -115,6 +115,9 @@ struct GenModelCommand: AsyncParsableCommand {
     /// The character encoding of the generator model.
     @OptionGroup var outputEncodingOptions: OutputEncodingOptions
 
+    /// The files that stand for URIs, and whether documents that remote URIs name are read.
+    @OptionGroup var referenceOptions: ReferenceResolutionOptions
+
     /// Enable verbose output.
     @Flag(name: .shortAndLong, help: "Enable verbose output")
     var verbose: Bool = false
@@ -168,7 +171,17 @@ struct GenModelCommand: AsyncParsableCommand {
         genModelDefaults.apply(to: &options, settings: settings)
         unsetFeatureOptions.apply(to: &options, settings: settings)
         options.outputEncoding = outputEncodingOptions.encoding(settings: settings)
+        options.uriMap = referenceOptions.uriMap.uriMap
         settings.apply(to: &options)
         return options
     }
+}
+
+extension GenModelCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options that the command declares, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { referenceOptions }
 }

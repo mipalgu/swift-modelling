@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<drawing:Drawing xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:drawing="http://example.org/drawing" xmlns:shapes="http://example.org/shapes" name="sketch" selected="box" background="RED">
+  <shapes xsi:type="shapes:Circle" name="sun" colour="RED" radius="2.5"/>
+  <shapes xsi:type="shapes:Square" name="box" colour="blue" label="crate" side="4.0"/>
+</drawing:Drawing>
