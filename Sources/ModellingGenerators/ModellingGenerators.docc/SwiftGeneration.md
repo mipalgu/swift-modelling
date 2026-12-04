@@ -26,6 +26,8 @@ For every package the set writes, below a directory named after the package (nes
 
 The names of the description and the factory come from the package prefix of the generator model, as in Java.
 
+A class whose supertype belongs to another package, such as a subpackage or the package of another Ecore file, gets a metaclass that extends the metaclass of the description of that package (`BasePackage.shared.eNamed`), so it has the features of its supertype and conforms to it. When the classes of two or more packages extend classes of each other, neither description can be built before the other: within such packages a supertype from another package is a metaclass that carries its name only.
+
 ### Classes
 
 A class that has instances is a `final class`. The runtime requires model objects to be `Sendable`, which a class can only be when it is final and its stored properties are immutable. The class therefore keeps the values of its features in a private structure that a `Mutex` guards, and every feature is a computed property that reads and writes under the lock. Nothing is `@unchecked`. Because final classes cannot inherit, a class implements the features of its supertypes itself and conforms to their protocols, and the protocols carry the inheritance: `Book: EObject, Named, Lendable`. A reference to a class that is a protocol is written as an existential type, `(any Named)?`.
