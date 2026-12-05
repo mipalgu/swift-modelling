@@ -42,6 +42,14 @@ struct GenerateCommand: AsyncParsableCommand {
             their --no- forms) override single settings. They do not apply to a generator model that \
             is generated from directly.
 
+            The Ecore files that an Ecore model refers to, such as base.ecore in \
+            base.ecore#//Named, are imported with it, so that the generator model describes their \
+            supertypes and types, and their packages become generator packages as well. With \
+            --no-\(ReferencedPackagesOptions.optionName), they belong to a second generator model \
+            in the same document instead, whose packages the first uses, so that code is generated \
+            only for the packages of the given file. The verification languages (alloy, eventb, \
+            lean, tla) always generate only the packages of the given file.
+
             --code-style chooses the layout of the generated text from the styles that the \
             template set offers (\(CodeStyleOptions.bundledStyleList())); the language genmodel \
             has none.
@@ -196,6 +204,12 @@ struct GenerateCommand: AsyncParsableCommand {
     /// template names no charset.
     @OptionGroup var outputEncodingOptions: OutputEncodingOptions
 
+    /// The files that stand for URIs, and whether documents that remote URIs name are read.
+    @OptionGroup var referenceOptions: ReferenceResolutionOptions
+
+    /// Whether code is generated for the packages of the Ecore files that the model refers to.
+    @OptionGroup var referencedPackages: ReferencedPackagesOptions
+
     /// Directories whose template files replace the bundled templates.
     @Option(
         name: .customLong("template-path"),
@@ -317,6 +331,8 @@ struct GenerateCommand: AsyncParsableCommand {
         }
         options.transformationEncoding = encodingOptions.encoding(settings: settings)
         options.outputEncoding = outputEncodingOptions.encoding(settings: settings)
+        options.uriMap = referenceOptions.uriMap.uriMap
+        referencedPackages.apply(to: &options)
         return options
     }
 
@@ -396,4 +412,13 @@ struct GenerateCommand: AsyncParsableCommand {
         let noun = result.files.count == 1 ? "file" : "files"
         print("Generated \(result.files.count) \(noun) in: \(result.outputDirectory.path)")
     }
+}
+
+extension GenerateCommand: ReferenceResolvingCommand {
+    /// The options that decide where the documents that references name are read.
+    ///
+    /// They are the reference resolution options that the command declares, which give
+    /// `--uri-map` and `--allow-remote`, so that the entry point of the tool runs the command
+    /// with remote loading if its command line allows it.
+    var referenceResolution: ReferenceResolutionOptions { referenceOptions }
 }

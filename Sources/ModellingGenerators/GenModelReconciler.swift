@@ -40,8 +40,9 @@ enum GenModelReconciler {
             throw GenerationError.reloadModelUnreadable(reload.path, "the file does not exist")
         }
         let existingSet = ResourceSet()
+        let document: GenModelDocument
         do {
-            _ = try await GenModelResource.loadDocument(
+            document = try await GenModelResource.loadDocument(
                 url: reload, resourceSet: existingSet, resolution: .nameFragments)
         } catch {
             throw GenerationError.reloadModelUnreadable(reload.path, String(describing: error))
@@ -57,13 +58,19 @@ enum GenModelReconciler {
         }
         guard let newModel = fresh.genModels.first else { return }
 
-        var reconciler = Reconciliation(resource: resource, options: options)
+        var reconciler = Reconciliation(resource: resource, existing: document.resource, options: options)
         await reconciler.reconcileModel(newModel, with: oldModel)
     }
 
     /// The state of one reconciliation.
     private struct Reconciliation {
+        /// The resource that holds the fresh generator model, which the reconciliation changes.
         let resource: Resource
+
+        /// The resource that holds the existing generator model.
+        let existing: Resource
+
+        /// The import options, whose explicit settings take precedence over the existing model.
         let options: GenModelImportOptions
 
         /// Reconciles the generator model and everything below it.
@@ -181,11 +188,15 @@ enum GenModelReconciler {
         ///
         /// A setting that is unset in the existing element is unset in the fresh element too,
         /// unless the setting is unsettable, in which case the fresh value is kept.
+        ///
+        /// - Parameters:
+        ///   - old: The element of the existing generator model.
+        ///   - new: The element of the fresh generator model.
+        ///   - skipped: The names of the settings that keep their fresh values.
         private func copySettings(
             from old: GenElement, to new: GenElement, skipping skipped: Set<String> = []
         ) async {
-            guard let eClass = new.object.eClass as? EClass else { return }
-            for attribute in eClass.allAttributes
+            for attribute in new.object.eClass.allAttributes
             where !attribute.derived && !attribute.volatile && !attribute.transient
                 && !skipped.contains(attribute.name)
             {
@@ -210,17 +221,109 @@ enum GenModelReconciler {
             }
         }
 
-        /// Keeps the generator packages that the existing model uses.
+        /// Adds the generator packages that the existing model uses to those that the fresh model uses.
+        ///
+        /// The packages that the fresh model uses stay first and in their order. The packages that
+        /// the existing model uses follow in their order, each once and only if the fresh model
+        /// does not use it already: a package of another document as the same reference, and a
+        /// package of the existing document, whether its reference is resolved or not, as the
+        /// package of the fresh document that describes the same Ecore package. A package of the
+        /// existing document that the fresh document does not describe is left out.
+        ///
+        /// - Parameters:
+        ///   - old: The generator model of the existing document.
+        ///   - new: The fresh generator model.
         private func copyUsedGenPackages(from old: GenElement, to new: GenElement) async {
             let feature = GenModelConstants.FeatureName.usedGenPackages
-            var proxies: [ResourceProxy] = []
-            switch old.object.eGet(feature) {
-            case let list as [ResourceProxy]: proxies = list
-            case let proxy as ResourceProxy: proxies = [proxy]
-            default: break
+            let used = old.object.eGet(feature).map(Self.referenceTargets(of:)) ?? []
+            guard !used.isEmpty else { return }
+            let current = await resource.eGet(objectId: new.object.id, feature: feature)
+            var targets = current.map(Self.referenceTargets(of:)) ?? []
+            let count = targets.count
+            let freshPackages = new.context.elements(ofKind: GenModelConstants.ClassName.genPackage)
+            for target in used {
+                let added: any EcoreValue
+                switch target {
+                case let proxy as ResourceProxy:
+                    guard proxy.uri == existing.uri,
+                        let identifier = await XPathResolver(resource: existing).resolve(proxy.fragment)
+                    else {
+                        added = proxy
+                        break
+                    }
+                    guard let counterpart = Self.counterpart(of: identifier, in: old, among: freshPackages) else {
+                        continue
+                    }
+                    added = counterpart
+                case let identifier as EUUID:
+                    guard let counterpart = Self.counterpart(of: identifier, in: old, among: freshPackages) else {
+                        continue
+                    }
+                    added = counterpart
+                default:
+                    continue
+                }
+                if !targets.contains(where: { Self.sameTarget($0, added) }) { targets.append(added) }
             }
-            guard !proxies.isEmpty else { return }
-            _ = await resource.eSet(objectId: new.object.id, feature: feature, value: proxies)
+            guard targets.count > count else { return }
+            _ = await resource.eSet(objectId: new.object.id, feature: feature, value: Self.referenceValue(of: targets))
+        }
+
+        /// The package of the fresh document that stands for a package of the existing document.
+        ///
+        /// - Parameters:
+        ///   - identifier: The identifier of the package in the existing document.
+        ///   - old: An element of the existing document.
+        ///   - freshPackages: The generator packages of the fresh document.
+        /// - Returns: The identifier of the fresh package that describes the same Ecore package,
+        ///   or `nil` if the identifier names no package of the existing document or the fresh
+        ///   document describes no such package.
+        private static func counterpart(
+            of identifier: EUUID, in old: GenElement, among freshPackages: [GenElement]
+        ) -> EUUID? {
+            guard let package = old.context.element(id: identifier) else { return nil }
+            return freshPackages.first { samePackage($0, package) }?.object.id
+        }
+
+        /// The objects that the stored value of a reference refers to.
+        ///
+        /// - Parameter value: The stored value: an identifier, a ``ResourceProxy``, or a list of them.
+        /// - Returns: The identifiers and proxies of the value, in order.
+        private static func referenceTargets(of value: any EcoreValue) -> [any EcoreValue] {
+            switch value {
+            case let identifier as EUUID: return [identifier]
+            case let proxy as ResourceProxy: return [proxy]
+            case let identifiers as [EUUID]: return identifiers
+            case let proxies as [ResourceProxy]: return proxies
+            case let list as EcoreValueArray: return list.values.filter { $0 is EUUID || $0 is ResourceProxy }
+            default: return []
+            }
+        }
+
+        /// Whether two targets of a reference refer to the same object.
+        ///
+        /// - Parameters:
+        ///   - lhs: An identifier or a ``ResourceProxy``.
+        ///   - rhs: An identifier or a ``ResourceProxy``.
+        /// - Returns: `true` for equal identifiers and for equal proxies.
+        private static func sameTarget(_ lhs: any EcoreValue, _ rhs: any EcoreValue) -> Bool {
+            switch (lhs, rhs) {
+            case let (left as EUUID, right as EUUID): return left == right
+            case let (left as ResourceProxy, right as ResourceProxy): return left == right
+            default: return false
+            }
+        }
+
+        /// The stored value of a many-valued reference to targets.
+        ///
+        /// - Parameter targets: The identifiers and proxies, in order.
+        /// - Returns: A list of identifiers, a list of proxies, or a list that holds both.
+        private static func referenceValue(of targets: [any EcoreValue]) -> any EcoreValue {
+            let identifiers = targets.compactMap { $0 as? EUUID }
+            if identifiers.count == targets.count { return identifiers }
+            let proxies = targets.compactMap { $0 as? ResourceProxy }
+            if proxies.count == targets.count { return proxies }
+            return EcoreValueArray(targets)
         }
 
         /// Re-selects the label feature of a class by the name of the feature in the existing model.

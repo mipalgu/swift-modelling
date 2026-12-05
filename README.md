@@ -16,7 +16,7 @@ the Acceleo Query Language (AQL), and aims to stay compatible with the Eclipse t
 
 ## Features
 
-- **swift-ecore**: validate, inspect, compare, measure, query, create and convert Ecore
+- **swift-ecore**: validate, inspect, compare, compose, measure, query, create and convert Ecore
   metamodels and models in XMI and JSON, including their OCL invariants, and read metamodels in
   KM3, EMOF, Emfatic, OCLinEcore, Xcore, and MetaDepth notations
 - **Code generation**: Eclipse-compatible generator models (`.genmodel`) and model code in Java,

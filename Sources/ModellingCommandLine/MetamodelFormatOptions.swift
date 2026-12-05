@@ -10,9 +10,11 @@ import EMFBase
 
 /// The command line options that choose how metamodels in the formats that need them are read.
 ///
-/// The options combine ``KM3Options``, for the data types of KM3 metamodels, and
+/// The options combine ``KM3Options``, for the data types of KM3 metamodels,
 /// ``GrammarImportOptions``, for metamodels imported from ASDL, Langium, Xtext and SDF3
-/// grammars, into the options of a metamodel load. Commands include them with `@OptionGroup`
+/// grammars, and ``ReferenceResolutionOptions``, for the files that stand for URIs to which
+/// metamodels refer and for whether remote documents are read, into the options of a
+/// metamodel load. Commands include them with `@OptionGroup`
 /// and pass ``ecoreLoadOptions`` or ``ecoreLoadOptions(settings:)`` wherever they read a
 /// metamodel. Metamodels in formats that need no options, such as Ecore, are read alike either
 /// way.
@@ -23,6 +25,12 @@ public struct MetamodelFormatOptions: ParsableArguments, Sendable {
     /// How metamodels are imported from grammars.
     @OptionGroup public var grammar: GrammarImportOptions
 
+    /// Where the documents that references name are read.
+    ///
+    /// The files that `--uri-map` names for URIs, which the load options receive, and
+    /// whether `--allow-remote` lets the run read remote documents.
+    @OptionGroup public var resolution: ReferenceResolutionOptions
+
     /// Creates the options with nothing given.
     public init() {}
 
@@ -32,6 +40,7 @@ public struct MetamodelFormatOptions: ParsableArguments, Sendable {
     public var ecoreLoadOptions: EcoreLoadOptions {
         var options = km3.ecoreLoadOptions
         grammar.apply(to: &options)
+        resolution.apply(to: &options)
         return options
     }
 
@@ -60,6 +69,7 @@ public struct MetamodelFormatOptions: ParsableArguments, Sendable {
     public func ecoreLoadOptions(settings: SemanticsSettings) -> EcoreLoadOptions {
         var options = km3.ecoreLoadOptions(settings: settings)
         grammar.apply(to: &options, configuration: settings.configuration)
+        resolution.apply(to: &options)
         return options
     }
 

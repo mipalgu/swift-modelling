@@ -193,8 +193,8 @@ public final class Values: EObject {
     // @generated
     public func eSet(_ feature: some EStructuralFeature, _ value: (any EcoreValue)?) {
         switch feature.name {
-        case "big": self.big = value as? EBigInteger
-        case "money": self.money = value as? Decimal
+        case "big": self.big = value.flatMap { EcoreNumber.bigInteger($0) }
+        case "money": self.money = value.flatMap { EcoreNumber.bigDecimal($0) ?? ($0 as? Double).flatMap { EcoreNumber.bigDecimal(parsing: $0.description) } }
         case "bytes": self.bytes = value as? [Int8]
         case "initial": self.initial = (value as? Character) ?? "x"
         case "payload": self.payload = value

@@ -102,4 +102,9 @@ struct SwiftHenshinCommand: AsyncParsableCommand {
         SourceEncodingOptions.optionName, OutputEncodingOptions.optionName, MatchingOptionName.checkDangling,
         MatchingOptionName.injective, DocumentURIOptions.optionName,
     ]) + " A key that does not apply to the command is ignored."
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

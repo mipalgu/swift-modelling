@@ -97,6 +97,54 @@ no metamodel defines, is reported on standard error as a line
 starting with `warning:`, followed by a `hint:` line suggesting
 `--metamodel`. The warnings do not change the exit status.
 
+### Metamodels Split Over Several Files
+
+The metamodel files given with `--metamodel` form one metamodel. A
+file that another refers to, such as `Base.ecore` in
+`eSuperTypes="Base.ecore#//Named"`, is loaded once and registered as
+well, so a class keeps its identity in every file that extends or
+uses it, even where files refer to each other in a cycle.
+Generating code in `c`, `cpp`, `java` or `swift` from such a file
+generates the files it refers to as well, unless
+`--no-referenced-packages` is given.
+
+A metamodel may refer to another by the namespace URI of its
+package, such as `http://example.org/base#//Named`. The reference
+resolves against the metamodel file of the command whose package
+has that namespace URI, whatever the order of the files, or against
+the file that `--uri-map` names for the URI. Only Ecore files in XMI
+and JSON metamodels are found by their namespace URIs in any order;
+a metamodel in another format, such as KM3 or Emfatic, is given
+before the files that refer to it. Of two files whose packages have
+the same namespace URI, the first keeps it, with a warning:
+
+```bash
+swift-ecore validate company.xmi --metamodel Company.ecore \
+    --uri-map http://example.org/base=Base.ecore
+```
+
+References that still cannot be resolved are reported on standard
+error with one line starting with `warning:` for each file or URI
+that they name, giving the number of references, the first element
+that holds one and why the document was not read, such as
+`the document does not exist` or `remote loading is not allowed`.
+With `--verbose`, a line starting with `note:` follows for each
+reference.
+
+### Remote Documents
+
+The tools read files only and make no network connection. A
+document that an `http:` or `https:` URI names is not read, and a
+reference to it is reported as unresolved. `--allow-remote` reads
+such documents from the network.
+
+Such a URI is often the namespace URI of a metamodel, which names
+the metamodel rather than a document to fetch. The warning therefore
+advises, in this order, giving the file that defines the metamodel
+with `--metamodel`, mapping the URI to a file with
+`--uri-map uri=path`, and giving `--allow-remote` only if the
+document is to be read from the network.
+
 ### Writing XMI for Eclipse
 
 Eclipse writes a reference to an object of the same XMI model file

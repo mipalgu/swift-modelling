@@ -216,7 +216,34 @@ public enum MetamodelRegistration {
     public static func loadPackages(
         at path: String, options: EcoreLoadOptions = EcoreLoadOptions(), debug: Bool = false
     ) async throws -> [EPackage] {
-        let loaded = try await load(at: path, options: options, debug: debug)
+        try await loadPackages(at: path, in: ResourceSet(), options: options, debug: debug)
+    }
+
+    /// Loads every root package of a metamodel file into a resource set that other metamodel
+    /// files share.
+    ///
+    /// The file is read as ``loadPackages(at:options:debug:)`` reads it, but into the given
+    /// resource set, so that the metamodel files of one command form one metamodel: a file that
+    /// another file of the set refers to, or that a file refers to through a relative reference,
+    /// is loaded once, and the classes of both keep their identity, so that a class of one file
+    /// that extends a class of another conforms to it. A file that the set holds already is not
+    /// read again. Every package that the set loads is registered with it under its namespace
+    /// URI, unless a package is registered under that URI already, and the
+    /// ``EcoreLoadOptions/uriMap`` of the options is added to the URI map of the set.
+    ///
+    /// - Parameters:
+    ///   - path: The path to the metamodel file.
+    ///   - resourceSet: The resource set that the metamodel files of a command share.
+    ///   - options: The options with which the file is read (default options).
+    ///   - debug: Whether the parser prints its trace of an Ecore document to standard output.
+    /// - Returns: The root packages, in document order.
+    /// - Throws: ``MetamodelRegistrationError/fileNotFound(_:)`` if the file does not exist, or
+    ///   the error of the reader if the file cannot be loaded or has no root package.
+    public static func loadPackages(
+        at path: String, in resourceSet: ResourceSet, options: EcoreLoadOptions = EcoreLoadOptions(),
+        debug: Bool = false
+    ) async throws -> [EPackage] {
+        let loaded = try await load(at: path, in: resourceSet, options: options, debug: debug)
         FileDiagnosticReport.write(loaded.diagnostics, file: path)
         guard !loaded.packages.isEmpty else { throw XMIError.noRootObject }
         return loaded.packages
@@ -228,6 +255,7 @@ public enum MetamodelRegistration {
     ///
     /// - Parameters:
     ///   - path: The path to the metamodel file.
+    ///   - resourceSet: The resource set into which the file is loaded.
     ///   - options: The options with which the file is read.
     ///   - debug: Whether the parser prints its trace of an Ecore document to standard output.
     /// - Returns: The root packages in document order, which are none if the file has none; the
@@ -239,14 +267,14 @@ public enum MetamodelRegistration {
     ///   valid in the `textEncoding` of the options, or the error of the reader if the file
     ///   cannot be loaded.
     private static func load(
-        at path: String, options: EcoreLoadOptions, debug: Bool
+        at path: String, in resourceSet: ResourceSet, options: EcoreLoadOptions, debug: Bool
     ) async throws -> LoadedMetamodel {
         guard FileManager.default.fileExists(atPath: path) else {
             throw MetamodelRegistrationError.fileNotFound(path)
         }
         let url = URL(fileURLWithPath: path)
-        let resourceSet = ResourceSet()
-        if debug, await readsAsEcore(url) {
+        let uri = URIReference.canonicalise(url.absoluteString)
+        if debug, await resourceSet.getResource(uri: uri) == nil, await readsAsEcore(url) {
             _ = try await ModelIO.load(
                 url: url, format: .ecore, resourceSet: resourceSet,
                 options: ModelIO.LoadOptions(ecoreLoadOptions: options, enableDebugging: true))
@@ -257,7 +285,6 @@ public enum MetamodelRegistration {
         } catch TextDecodingError.malformed(let encoding) {
             throw SourceFileError.malformed(path: path, encoding: encoding)
         }
-        let uri = URIReference.canonicalise(url.absoluteString)
         let resource = await resourceSet.getResource(uri: uri)
         let diagnostics = await resource?.loadDiagnostics ?? []
         let identifiers = Set(packages.map(\.id))
@@ -275,7 +302,7 @@ public enum MetamodelRegistration {
             diagnostics: diagnostics)
     }
 
-    /// A metamodel file as ``load(at:options:debug:)`` loads it.
+    /// A metamodel file as ``load(at:in:options:debug:)`` loads it.
     private struct LoadedMetamodel {
         /// The root packages, in document order.
         let packages: [EPackage]
@@ -358,6 +385,12 @@ public enum MetamodelRegistration {
     /// are written with ``FileDiagnosticReport`` through `diagnosticOutput`, which writes them to
     /// standard error unless the caller supplies another writer.
     ///
+    /// The file is loaded into the resource set itself, as
+    /// ``loadPackages(at:in:options:debug:)`` loads it, so that the metamodel files registered
+    /// with one resource set form one metamodel: the files that a file refers to are loaded and
+    /// registered with it, and classes keep their identity across files. A reference that
+    /// cannot be resolved is reported as a warning.
+    ///
     /// Verbose output names the file and each registered package. The trace of the XMI parser
     /// is a separate debugging aid that only `debug` turns on.
     ///
@@ -414,8 +447,8 @@ public enum MetamodelRegistration {
         if verbose {
             print("\(announcement): \(path)")
         }
-        let loaded = try await load(at: path, options: options, debug: debug)
-        FileDiagnosticReport.write(loaded.diagnostics, file: path, to: diagnosticOutput)
+        let loaded = try await load(at: path, in: resourceSet, options: options, debug: debug)
+        FileDiagnosticReport.write(loaded.diagnostics, file: path, verbose: verbose, to: diagnosticOutput)
         guard !loaded.packages.isEmpty else { throw XMIError.noRootObject }
         for (uri, package) in loaded.registrations {
             await resourceSet.registerMetamodel(package, uri: uri)
@@ -428,7 +461,9 @@ public enum MetamodelRegistration {
 
     /// Loads Ecore metamodels and registers them with a new resource set.
     ///
-    /// Every root package of each file is registered, as
+    /// The files are loaded into the one resource set, so that together they form one
+    /// metamodel, whatever the order in which they are given (see
+    /// ``mapNamespaceURIs(of:in:)``). Every root package of each file is registered, as
     /// ``registerMetamodels(at:into:announcement:verbose:debug:options:diagnosticOutput:)``
     /// registers them.
     ///
@@ -453,7 +488,9 @@ public enum MetamodelRegistration {
     /// Loads metamodels, registers them with a new resource set and constrains them with
     /// Complete OCL documents.
     ///
-    /// Every root package of each file is registered, as
+    /// The files are loaded into the one resource set, so that together they form one
+    /// metamodel, whatever the order in which they are given (see
+    /// ``mapNamespaceURIs(of:in:)``). Every root package of each file is registered, as
     /// ``registerMetamodels(at:into:announcement:verbose:debug:options:diagnosticOutput:)``
     /// registers them. Then each Complete OCL document is applied, in order, to the metamodels
     /// together, as ``applyCompleteOCL(_:to:in:verbose:encoding:diagnosticOutput:)`` describes, so that
@@ -477,10 +514,11 @@ public enum MetamodelRegistration {
     ) async throws -> ResourceSet {
         let resourceSet = ResourceSet()
         var loaded: [LoadedMetamodel] = []
+        for path in paths where !FileManager.default.fileExists(atPath: path) {
+            throw MetamodelRegistrationError.fileNotFound(path)
+        }
+        await mapNamespaceURIs(of: paths, in: resourceSet, options: options)
         for path in paths {
-            guard FileManager.default.fileExists(atPath: path) else {
-                throw MetamodelRegistrationError.fileNotFound(path)
-            }
             loaded.append(
                 try await register(
                     at: path, into: resourceSet, announcement: defaultAnnouncement, verbose: verbose, debug: debug,
@@ -558,6 +596,57 @@ public enum MetamodelRegistration {
     /// - Returns: The line, naming the document and the number.
     public static func appliedMessage(count: Int, document: String) -> String {
         "  ✓ Applied \(count) Complete OCL specification(s) from \(document)"
+    }
+
+    /// Maps the namespace URIs of the root packages of metamodel files to the files.
+    ///
+    /// A command that loads several metamodel files, one after another, calls this first, so
+    /// that a reference by namespace URI from one file to another, such as
+    /// `http://example.org/base#//Named`, resolves whatever the order in which the files are
+    /// given. The `EcoreLoadOptions/uriMap` of the options, such as the mappings of
+    /// `--uri-map`, is added to the URI map of the resource set first and takes precedence (see
+    /// `ResourceSet.mapNamespaceURIs(ofMetamodelsAt:)`).
+    ///
+    /// - Parameters:
+    ///   - paths: The paths to the metamodel files.
+    ///   - resourceSet: The resource set into which the files are loaded.
+    ///   - options: The options with which the files are read (default options).
+    public static func mapNamespaceURIs(
+        of paths: [String], in resourceSet: ResourceSet, options: EcoreLoadOptions = EcoreLoadOptions()
+    ) async {
+        for (uri, location) in options.uriMap { await resourceSet.mapURI(from: uri, to: location) }
+        await resourceSet.mapNamespaceURIs(ofMetamodelsAt: paths.map { URL(fileURLWithPath: $0) })
+    }
+
+    /// The resource through which a command reads a registered metamodel file as a model.
+    ///
+    /// A command that reads a metamodel file as one of its models, such as a template run over
+    /// the classes of a metamodel, reads the first root package of the file as the model, as
+    /// ``registerMetamodel(at:into:announcement:verbose:debug:options:)`` returns it. The
+    /// resource has the URI of the file, belongs to the resource set with which
+    /// the file is registered, and holds that package as its only root object, so that what the
+    /// command enumerates as the model, such as the instances of a class, comes from the first
+    /// root package alone.
+    ///
+    /// The resource set itself keeps the file as it was loaded, with every root package, and
+    /// the further root packages stay registered under their namespace URIs. A reference to
+    /// one of them, whether by its position, such as `file.ecore#/1`, or by the namespace URI
+    /// or name of its package, therefore still resolves, from another model as well as from an
+    /// expression.
+    ///
+    /// - Parameters:
+    ///   - path: The path to the metamodel file.
+    ///   - package: The first root package of the file, as the registration returned it.
+    ///   - resourceSet: The resource set with which the file is registered.
+    /// - Returns: The resource of the model, which the resource set does not list among its
+    ///   resources.
+    public static func modelResource(
+        at path: String, holding package: EPackage, in resourceSet: ResourceSet
+    ) async -> Resource {
+        let resource = Resource(uri: URIReference.canonicalise(URL(fileURLWithPath: path).absoluteString))
+        await resource.setResourceSet(resourceSet)
+        await resource.add(package)
+        return resource
     }
 
     /// Registers loaded metamodel packages with a resource set.

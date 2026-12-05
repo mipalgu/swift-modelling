@@ -596,6 +596,143 @@ swift-ecore compare before.xmi after.xmi --metamodel schema.ecore --ignore modif
 swift-ecore compare expected.xmi actual.xmi --metamodel schema.ecore --ignore modified --exit-code
 ```
 
+### compose
+
+Compose several metamodel files into one metamodel.
+
+```bash
+swift-ecore compose <file.ecore> <file.ecore>... -o <output.ecore> [options]
+```
+
+**Options:**
+
+- `--mode <flatten|nest|multi-root>` - One package that holds every classifier (the default), one
+  package with the inputs as subpackages, or the inputs as several roots of one file
+- `--name <name>`, `--ns-uri <uri>`, `--ns-prefix <prefix>` - The package that the `flatten` and
+  `nest` modes create (the prefix defaults to the name)
+- `-o, --output <file>` - The composed metamodel to write (`.ecore` or `.json`)
+- `--renames <file.json>` - New names for classifiers, and in the `nest` and `multi-root` modes
+  for packages, that resolve name clashes
+- `--classifier-order <file>` - The composed classifier names that a flattened package lists
+  first, one per line
+- `--package-annotations <merge|drop>` - Merge the annotations of the input packages into a
+  flattened package (the default), or leave them out
+- `--annotations-from <uri>` - The namespace URI of the input package whose annotation values win
+  a clash
+- `--trace <file.json>` - Write the trace from each input classifier to its composed classifier
+- `--origin-annotations` - Record the namespace URI and original name of each composed classifier
+- `--allow-unresolved` - Compose inputs whose references to files or to other inputs cannot all be
+  resolved, instead of stopping with an error
+- `--uri-map <uri=path>` - The file that stands for a URI to which the inputs refer, such as the
+  namespace URI of a metamodel that is not among the inputs (can be given several times)
+- `--allow-remote` - Read documents that `http:` and `https:` URIs name from the network
+- `--force` - Overwrite the output and trace files if they exist
+- `--encoding <name>`, `--output-encoding <name>`, `--config <file>`, `--no-config` - As for the
+  other commands (see Files and Metamodels above)
+
+The inputs are loaded together, in any order, so that the references between them resolve,
+whether they name files or namespace URIs, and every such reference refers to the composed
+copies; references to other metamodels, such as the data types of Ecore, stay as they are. The
+warnings of reading the inputs, and of every file that they refer to, are written to standard
+error as lines that start with `warning: ` and the file, such as a warning that references of
+`tags.ecore` to `http://example.org/base` cannot be resolved. Which unresolved references stop
+the command depends on what they name:
+
+- A reference of an input to a file, such as `missing.ecore#//Gone`, or to the namespace URI of
+  another input, such as `http://example.org/base#//Missing` while `base.ecore` is an input, is an
+  error that names every such reference, unless `--allow-unresolved` is given.
+- A reference to any other URI, such as the namespace URI of a metamodel that is not among the
+  inputs and that `--uri-map` does not map, or a remote document that is not read, is only
+  reported as a warning, and the command goes on. So are the unresolved references of the files
+  that the inputs refer to.
+
+Two classifiers of one name in one composed package, two packages of one name side by side,
+including the roots of a multi-root file, and two packages of one namespace URI, including the
+package that the `nest` mode creates, are an error that lists every clash with its origins, all
+together; a rename map resolves them:
+
+```json
+{
+  "classifiers": [
+    { "package": "http://example.org/shapes", "name": "Item", "newName": "ShapeItem" }
+  ],
+  "packages": [
+    { "package": "http://example.org/shapes", "name": "geometry" }
+  ]
+}
+```
+
+A flattened package carries the annotations of the input packages, such as their documentation,
+merged in input order; two inputs that give the same detail different values are an error unless
+`--annotations-from` or `--package-annotations drop` decides. Composing the same files with the
+same options always writes the same bytes. Without `--allow-remote`, documents are read from the
+file system only: a reference to a namespace URI that no input defines and that `--uri-map` does
+not map stays unresolved and is never fetched from the network. The trace records the version of
+its form; `retype` reads traces without a version as version 1 and rejects a newer version.
+
+**Examples:**
+
+```bash
+# One package from three component metamodels, with a trace for retype
+swift-ecore compose base.ecore shapes.ecore drawing.ecore --name picture \
+    --ns-uri http://example.org/picture -o picture.ecore --trace picture-trace.json
+
+# The components as subpackages of one package
+swift-ecore compose base.ecore shapes.ecore drawing.ecore --mode nest --name family \
+    --ns-uri http://example.org/family -o family.ecore
+```
+
+### retype
+
+Convert a model between the modular and the composed form of a metamodel.
+
+```bash
+swift-ecore retype <model> --trace <trace.json> --direction <to-composed|to-modular> \
+    --source-metamodel <file> --target-metamodel <file> -o <output> [options]
+```
+
+**Options:**
+
+- `--trace <file.json>` - The trace that `compose --trace` wrote
+- `--direction <to-composed|to-modular>` - Convert a model of the input metamodels into a model
+  of the composed metamodel, or back
+- `--source-metamodel <file>` - A metamodel of the model that is read (can be given several times)
+- `--target-metamodel <file>` - A metamodel of the model that is written (can be given several
+  times)
+- `--allow-unresolved` - Accept metamodels whose references to files or to each other cannot all
+  be resolved, as for `compose`
+- `--uri-map <uri=path>`, `--allow-remote` - The files that stand for URIs to which the metamodels
+  refer, and whether remote documents are read, as for `compose`
+- `-o, --output <file>` - The model to write (`.xmi` or `.json`)
+- `--force` - Overwrite the output file if it exists
+- `--encoding <name>`, `--output-encoding <name>`, `--config <file>`, `--no-config` - As for the
+  other commands (see Files and Metamodels above)
+
+Each object becomes an object of the class that the trace names for its class. Features and
+enumeration literals are matched by name, and containment, cross-references, order, attribute
+values and identifiers are kept, so a model converted to the composed form and back is equal to
+the original. An object of a class that the trace does not cover is an error that names the
+object and its class. The metamodels of each side are read as `compose` reads its inputs: the
+warnings of reading them and the files that they refer to are written to standard error, a
+reference of a metamodel to a file or to the namespace URI of another metamodel of the same side
+that cannot be resolved is an error unless `--allow-unresolved` is given, and a reference to any
+other URI is only reported as a warning. Without `--allow-remote`, documents are read from the
+file system only, never from the network.
+
+**Examples:**
+
+```bash
+# A model of the component metamodels as a model of the composed metamodel
+swift-ecore retype sketch.xmi --trace picture-trace.json --direction to-composed \
+    --source-metamodel base.ecore --source-metamodel shapes.ecore \
+    --source-metamodel drawing.ecore --target-metamodel picture.ecore -o sketch-picture.xmi
+
+# And back
+swift-ecore retype sketch-picture.xmi --trace picture-trace.json --direction to-modular \
+    --source-metamodel picture.ecore --target-metamodel base.ecore \
+    --target-metamodel shapes.ecore --target-metamodel drawing.ecore -o sketch.xmi
+```
+
 ### statistics
 
 Measure the size and shape of a metamodel or a model.
@@ -747,6 +884,8 @@ Every language has a template set (`c`, `cpp`, `java` and `swift` are bundled, a
 - `--model-directory` - Write below the model directory of the generator model
 - `--code-style <style>` - The layout of the generated text, one of the styles of the template set (`java`: `eclipse`, the default, or `emf`); rejected for sets that offer none, such as `swift`, `c` and `cpp`; the `code-style` key of the configuration file names it too, and is ignored by such sets
 - `--defaults`, `--root-extends-class`, `--operation-reflection`, `--import-organizing` - The generator model defaults of an Ecore model that is imported for a template language, as for `genmodel`
+- `--referenced-packages` / `--no-referenced-packages` - Whether code is generated for the packages of the Ecore files that an Ecore model refers to, such as `base.ecore` in `base.ecore#//Named` (default: generated, for `c`, `cpp`, `java` and `swift`); with `--no-referenced-packages` only the packages of the given file are generated, and their code still refers to the others. The verification targets always generate only the packages of the given file
+- `--uri-map <uri=path>`, `--allow-remote` - The files that stand for the URIs to which the Ecore model refers, and whether remote documents are read, as for `validate`
 - `--unset-features <defaults|undefined>` - How the import transformation and the templates read features that a model does not set, as for `swift-mtl generate`
 - `--let-type-mismatches <error|skip>` - Whether a typed `let` in the templates whose value does not conform to the declared type stops the generation (`error`, the default) or is skipped with a warning on standard error (`skip`, as in Acceleo 3)
 - `--block-line-breaks <acceleo|kept>`, `--collection-parameters <conforming|exact>`, `--check-let-types` / `--no-check-let-types`, `--cache-containers` / `--no-cache-containers`, `--collection-arguments <whole|first-element>`, `--collection-kinds <distinguished|sequences>`, `--single-value-collections <set|sequence>`, `--container-lookup <resources|registered-objects>`, `--sequence-union <concatenation|distinct>`, `--null-addition <empty-text|null>`, `--text-form <joined|bracketed>`, `--dot-calls <each-element|collection>` - The behaviours of the templates, as for `swift-mtl generate`; the first value is the default, and the second that of version 0.6

@@ -1,0 +1,5 @@
+Named
+Colour
+Shape
+Disc
+Label

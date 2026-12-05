@@ -56,6 +56,8 @@ struct XtendSession {
         var loadOptions = options.formatOptions.ecoreLoadOptions(settings: settings)
         loadOptions.textEncoding = encoding
         let resourceSet = settings.makeResourceSet()
+        await MetamodelRegistration.mapNamespaceURIs(
+            of: options.metamodelOptions.metamodels, in: resourceSet, options: loadOptions)
         for metamodel in options.metamodelOptions.metamodels {
             if options.verbose { report("Registering metamodel \(metamodel)") }
             try await MetamodelRegistration.registerMetamodels(
@@ -99,9 +101,7 @@ struct XtendSession {
         if await MetamodelRegistration.holdsMetamodel(at: path) {
             let package = try await MetamodelRegistration.registerMetamodel(
                 at: path, into: resourceSet, options: options)
-            let resource = await resourceSet.createResource(uri: url.absoluteString)
-            await resource.add(package)
-            return resource
+            return await MetamodelRegistration.modelResource(at: path, holding: package, in: resourceSet)
         }
         let format = try ModelFileFormat.detectedInstanceFormat(of: url)
         return try await TextDocumentLoading.load(

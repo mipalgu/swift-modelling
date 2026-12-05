@@ -39,10 +39,32 @@
 [comment References to other elements /]
 
 [**
- * The expression for a supertype of a class: the metaclass built before it when the package holds it, otherwise
- * a placeholder that carries its name.
+ * The other packages that hold a supertype of a class of a package.
+ *
+ * The description of a package reads the descriptions of these packages while it is built, so that the metaclasses
+ * of its classes extend the metaclasses of their supertypes.
  **/]
-[query public superReference(genSuper : GenClass, genPackage : GenPackage) : String = if genSuper.genPackage().packageDirectory() = genPackage.packageDirectory() then genSuper.classValue() else 'EClass(name: ' + swiftStringLiteral(genSuper.name()) + ')' endif/]
+[query public superPackages(genPackage : GenPackage) : OclAny = genPackage.genClasses->collect(c | c.modelSupers())->collect(b | b.genPackage())->reject(p | p.packageDirectory() = genPackage.packageDirectory())/]
+
+[**
+ * Whether the description of a package reads the description of another package while it is built: whether a
+ * class of the package, or of a package whose description it reads in turn, extends a class of the other package.
+ **/]
+[query public readsPackage(genPackage : GenPackage, other : GenPackage) : Boolean = Sequence{genPackage}->closure(p | p.superPackages())->exists(p | p.packageDirectory() = other.packageDirectory())/]
+
+[**
+ * The expression for the metaclass of a supertype that another package holds: the metaclass that the description
+ * of that package offers, unless that description reads the description of the package of the class in turn.
+ * Packages whose classes extend classes of each other cannot build their descriptions one after the other, so for
+ * them the expression is a placeholder that carries the name of the supertype.
+ **/]
+[query public foreignSuperReference(genSuper : GenClass, genPackage : GenPackage) : String = if genSuper.genPackage().readsPackage(genPackage) then 'EClass(name: ' + swiftStringLiteral(genSuper.name()) + ')' else genSuper.genPackage().packageTypeName() + '.shared.' + genSuper.descriptorName() endif/]
+
+[**
+ * The expression for a supertype of a class: the metaclass built before it when the package holds it, otherwise
+ * the metaclass of the supertype that another package holds.
+ **/]
+[query public superReference(genSuper : GenClass, genPackage : GenPackage) : String = if genSuper.genPackage().packageDirectory() = genPackage.packageDirectory() then genSuper.classValue() else foreignSuperReference(genSuper, genPackage) endif/]
 
 [**
  * The expression for the class that a reference points to: a placeholder with the identifier of the class when the

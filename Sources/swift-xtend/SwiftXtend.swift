@@ -72,4 +72,9 @@ struct SwiftXtendCommand: AsyncParsableCommand {
         program fails, and 64 if the command line is invalid. Warnings and progress are \
         written to standard error.
         """
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

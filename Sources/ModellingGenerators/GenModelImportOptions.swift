@@ -141,6 +141,27 @@ public struct GenModelImportOptions: Sendable, Equatable {
     /// the line and column of the character, and no file is written.
     public var outputEncoding: TextEncoding = .utf8
 
+    /// The documents that stand for URIs to which the Ecore models refer, by URI.
+    ///
+    /// Each entry maps a logical URI, such as the namespace URI `http://example.org/base`, to
+    /// the URI of the document that is read in its place, such as the `file:` URI of
+    /// `base.ecore`, as `ResourceSet.mapURI(from:to:)` maps it; a logical URI that ends with
+    /// `/` maps every URI that starts with it. The entries are added to the resource set of
+    /// the import before the Ecore models are loaded. Empty by default.
+    public var uriMap: [String: String] = [:]
+
+    /// Whether the Ecore models that the source models refer to contribute generator packages.
+    ///
+    /// A source model that refers to another, such as a class that extends `Named` of
+    /// `base.ecore#//Named`, loads that model as well. With `true`, the default, its packages
+    /// become generator packages of the generator model, after those of the source models, so
+    /// that code is generated for them too. With `false`, they become the generator packages
+    /// of a second generator model in the same document, which the first lists as its used
+    /// generator packages, as EMF lists the packages of another generator model: the code of
+    /// the source models still refers to their classes and data types, but no code is
+    /// generated for them.
+    public var includesReferencedPackages = true
+
     /// Creates options with the importer's defaults and the ATL behaviour of version 0.6.
     ///
     /// The options carry `ATLOptions.legacy`.

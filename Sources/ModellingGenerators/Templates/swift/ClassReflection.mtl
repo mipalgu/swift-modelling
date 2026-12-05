@@ -18,9 +18,34 @@
 [query public reflectiveRead(genFeature : GenFeature) : String = if genFeature.isMany() then 'EcoreValueArray(self.' + genFeature.propertyName() + '.map { $0 as any EcoreValue })' else 'self.' + genFeature.propertyName() endif/]
 
 [**
+ * The type that the runtime names for the numbers of Ecore values, whose functions convert them exactly.
+ **/]
+[query public numberNamespace() : String = 'EcoreNumber'/]
+
+[**
+ * The expression that converts an Ecore value, given as an expression, to the arbitrary precision type of a feature
+ * without losing digits, or an empty text for a feature of any other type. Readers give such a value the type that
+ * represents it faithfully, such as an integer or a floating point number, so that a cast to the type of the feature
+ * would lose it. A decimal feature takes a floating point number by the shortest text that denotes it.
+ **/]
+[query public exactConversion(genFeature : GenFeature, value : String) : String = if genFeature.featureMapping().oclIsUndefined() then '' else (if genFeature.featureMapping().modelType = 'EBigInteger' then numberNamespace() + '.bigInteger(' + value + ')' else (if genFeature.featureMapping().modelType = 'EBigDecimal' then numberNamespace() + '.bigDecimal(' + value + ') ?? (' + value + ' as? Double).flatMap { ' + numberNamespace() + '.bigDecimal(parsing: $0.description) }' else '' endif) endif) endif/]
+
+[**
+ * The expression that converts an Ecore value, given as an expression, to the type of a single value of a feature,
+ * or to nil if the value does not have that type.
+ **/]
+[query public itemConversion(genFeature : GenFeature, value : String) : String = if genFeature.exactConversion(value).isBlank() then value + ' as? ' + castType(genFeature.itemTypeName()) else genFeature.exactConversion(value) endif/]
+
+[**
+ * The expression that converts the optional Ecore value that the reflective setter is given to the type of a single
+ * value of a feature, or to nil.
+ **/]
+[query public valueConversion(genFeature : GenFeature) : String = if genFeature.exactConversion('$0').isBlank() then genFeature.itemConversion('value') else 'value.flatMap { ' + genFeature.itemConversion('$0') + ' }' endif/]
+
+[**
  * The statement that assigns an Ecore value to a feature, converting it to the type of the feature.
  **/]
-[query public reflectiveWrite(genFeature : GenFeature) : String = if genFeature.isMany() then (if genFeature.itemTypeName() = 'any EcoreValue' then 'self.' + genFeature.propertyName() + ' = (value as? EcoreValueArray)?.values ?? []' else 'self.' + genFeature.propertyName() + ' = (value as? EcoreValueArray)?.values.compactMap { $0 as? ' + castType(genFeature.itemTypeName()) + ' } ?? []' endif) else (if genFeature.hasValue() then 'self.' + genFeature.propertyName() + ' = (value as? ' + castType(genFeature.itemTypeName()) + ') ?? ' + genFeature.defaultExpression() else (if genFeature.itemTypeName() = 'any EcoreValue' then 'self.' + genFeature.propertyName() + ' = value' else (if genFeature.defaultExpression() = 'nil' then 'self.' + genFeature.propertyName() + ' = value as? ' + castType(genFeature.itemTypeName()) else 'self.' + genFeature.propertyName() + ' = (value as? ' + castType(genFeature.itemTypeName()) + ') ?? ' + genFeature.defaultExpression() endif) endif) endif) endif/]
+[query public reflectiveWrite(genFeature : GenFeature) : String = if genFeature.isMany() then (if genFeature.itemTypeName() = 'any EcoreValue' then 'self.' + genFeature.propertyName() + ' = (value as? EcoreValueArray)?.values ?? []' else 'self.' + genFeature.propertyName() + ' = (value as? EcoreValueArray)?.values.compactMap { ' + genFeature.itemConversion('$0') + ' } ?? []' endif) else (if genFeature.hasValue() then 'self.' + genFeature.propertyName() + ' = (' + genFeature.valueConversion() + ') ?? ' + genFeature.defaultExpression() else (if genFeature.itemTypeName() = 'any EcoreValue' then 'self.' + genFeature.propertyName() + ' = value' else (if genFeature.defaultExpression() = 'nil' then 'self.' + genFeature.propertyName() + ' = ' + genFeature.valueConversion() else 'self.' + genFeature.propertyName() + ' = (' + genFeature.valueConversion() + ') ?? ' + genFeature.defaultExpression() endif) endif) endif) endif/]
 
 [**
  * The expression that tells whether a feature differs from its default.

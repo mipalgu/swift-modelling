@@ -5,6 +5,7 @@
 //  Copyright © 2026 Rene Hexel. All rights reserved.
 //
 import ArgumentParser
+import ECore
 import ModellingCommandLine
 
 /// The command line options with which every command that reads a module reads it.
@@ -20,6 +21,9 @@ struct ModuleOptions: ParsableArguments, Sendable {
 
     /// The configuration file whose keys give the options that the command line leaves open.
     @OptionGroup var configurationOptions: ConfigurationFileOptions
+
+    /// The files that stand for URIs, and whether documents that remote URIs name are read.
+    @OptionGroup var referenceOptions: ReferenceResolutionOptions
 
     /// Whether progress and details are reported on standard error.
     @Flag(
@@ -49,8 +53,10 @@ struct ModuleOptions: ParsableArguments, Sendable {
     ///   encoding of Henshin Text documents unless `--encoding` does.
     /// - Returns: The loader.
     func loader(settings: SemanticsSettings) -> ModuleLoader {
-        ModuleLoader(
+        var options = EcoreLoadOptions()
+        referenceOptions.apply(to: &options)
+        return ModuleLoader(
             metamodels: metamodelOptions.metamodels, encoding: encodingOptions.encoding(settings: settings),
-            log: Log(verbose: verbose))
+            log: Log(verbose: verbose), options: options)
     }
 }

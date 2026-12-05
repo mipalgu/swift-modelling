@@ -6,6 +6,7 @@
 //  Copyright © 2025 Rene Hexel. All rights reserved.
 //
 import ArgumentParser
+import ModellingCommandLine
 
 /// The main command-line interface for Swift Ecore.
 ///
@@ -37,6 +38,8 @@ struct SwiftEcoreCommand: AsyncParsableCommand {
             ValidateCommand.self,
             InspectCommand.self,
             CompareCommand.self,
+            ComposeCommand.self,
+            RetypeCommand.self,
             StatisticsCommand.self,
             QueryCommand.self,
             ConvertCommand.self,
@@ -45,4 +48,9 @@ struct SwiftEcoreCommand: AsyncParsableCommand {
             GenModelCommand.self,
         ]
     )
+
+    /// Runs the tool, with remote loading in effect for a command given `--allow-remote`.
+    static func main() async {
+        await mainAllowingRemoteLoading()
+    }
 }

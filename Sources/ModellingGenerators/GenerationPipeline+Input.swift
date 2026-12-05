@@ -18,7 +18,10 @@ extension GenerationPipeline {
     /// ``ecoreToGenModel(ecoreURLs:options:progress:)`` does, and the temporary model is removed
     /// afterwards. The temporary model is written in UTF-8, whatever
     /// ``GenModelImportOptions/outputEncoding`` says; the generated files follow
-    /// ``GenerationOptions/outputEncoding``.
+    /// ``GenerationOptions/outputEncoding``. Code is generated for the packages of the Ecore
+    /// models that the model refers to only if ``GenModelImportOptions/includesReferencedPackages``
+    /// asks for it and the template set of the language generates them (see
+    /// ``TemplateSetDescriptor/generatesReferencedPackages``).
     ///
     /// - Parameters:
     ///   - inputURL: The location of the `.genmodel` or `.ecore` file.
@@ -53,7 +56,11 @@ extension GenerationPipeline {
             .appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: scratch, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: scratch) }
+        let templateSet = try TemplateSet.assemble(language: language, templatePaths: options.templatePaths)
+        let generatesReferencedPackages = templateSet.descriptor.generatesReferencedPackages
+        templateSet.remove()
         var importing = importOptions
+        importing.includesReferencedPackages = importOptions.includesReferencedPackages && generatesReferencedPackages
         importing.reload = nil
         importing.outputEncoding = .utf8
         importing.output = scratch.appendingPathComponent(defaultOutput(for: inputURL).lastPathComponent)
