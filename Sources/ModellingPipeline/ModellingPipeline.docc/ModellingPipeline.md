@@ -74,3 +74,46 @@ A descriptor can list directories of modules that the set shares with other sets
 ### Template sets
 
 - ``TemplateSetLocator``
+
+## Run a manifest
+
+Call ``ModelPipeline/run(manifest:progress:)`` with the local URL of
+a JSON document. The following manifest composes two packages into
+`Directory`. The ATL module declares `IN` and `OUT` as its source and
+target aliases. It reads a model of `Directory` and produces a model
+of `Contacts`.
+
+```json
+{
+  "metamodels": ["People.ecore", "Contacts.ecore"],
+  "compositions": [{
+    "name": "Directory",
+    "namespace": "http://example.org/directory",
+    "prefix": "people",
+    "components": ["http://example.org/people", "http://example.org/contacts"]
+  }],
+  "steps": [
+    {"load": {"name": "IN", "path": "people.xmi"}},
+    {"validate": {"model": "IN", "packages": ["http://example.org/directory"]}},
+    {"transform": {"path": "People2Contacts.atl", "packages": ["http://example.org/directory", "http://example.org/contacts"]}},
+    {"validate": {"model": "OUT", "packages": ["http://example.org/contacts"]}},
+    {"load": {"name": "expected", "path": "expected.xmi"}},
+    {"compare": {"model": "OUT", "against": "expected"}},
+    {"save": {"name": "OUT", "path": "output.xmi"}}
+  ]
+}
+```
+
+The `metamodels` and `compositions` lists are optional. Compositions
+flatten their components in the given order. Namespaces in a package
+list refer to registered metamodels or earlier compositions.
+
+Use relative file names beneath the manifest directory. Paths with a
+parent component, scheme or symbolic link are rejected. Run only trusted
+manifests and modules. A save can replace a file. Steps already completed
+remain in effect if a later step fails.
+
+Validation checks the declaring classifiers and structural diagnostics.
+Comparison serialises both models as EMF-style XMI with absolute external
+references and checks the UTF-8 bytes, including element order. Any
+conversion warning during comparison fails the step.

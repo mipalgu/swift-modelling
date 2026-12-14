@@ -48,6 +48,12 @@ public struct ModelPipeline: Sendable {
         /// Without a format, the format is taken from the file extension or the contents.
         case load(name: String, url: URL, format: ModelFormat? = nil, options: ModelIO.LoadOptions = ModelIO.LoadOptions())
 
+        /// Checks a named model against the supplied packages before proceeding.
+        case validate(name: String, packages: [EPackage])
+
+        /// Requires two models to have identical EMF-style XMI with absolute external references.
+        case compare(name: String, against: String)
+
         /// Runs a transformation and keeps its target models.
         ///
         /// `sources` maps an alias that the module declares to the name of a pipeline model, and
@@ -189,6 +195,29 @@ public struct ModelPipeline: Sendable {
             let loaded = try await ModelIO.load(url: url, format: format, resourceSet: resourceSet, options: options)
             state.models[name] = loaded.resource
             state.diagnostics.merge(loaded.diagnostics)
+        case .validate(let name, let packages):
+            progress(GenerationProgressUpdate(message: "Validating " + name))
+            let model = try state.model(name)
+            let snapshot = await model.snapshot()
+            let allowed = Set(packages.flatMap { $0.eClassifiers }.map { $0.id })
+            var problems = await model.loadDiagnostics.map { String(describing: $0) }
+            for object in snapshot.objects where !allowed.contains(object.eClass.id) {
+                problems.append("Undeclared classifier " + object.eClass.name)
+            }
+            problems += ModelValidator(metamodels: packages).validate(snapshot).map(\.message)
+            guard problems.isEmpty else { throw PipelineManifestError.validation(name, problems) }
+        case .compare(let name, let reference):
+            progress(GenerationProgressUpdate(message: "Comparing " + name + " and " + reference))
+            var options = XMISerializationOptions.emf
+            options.relativeURIs = false
+            let serializer = XMISerializer(options: options)
+            var diagnostics = ConversionDiagnostics()
+            let left = try await serializer.serialize(state.model(name), diagnostics: &diagnostics)
+            let right = try await serializer.serialize(state.model(reference), diagnostics: &diagnostics)
+            guard diagnostics.isEmpty else {
+                throw PipelineManifestError.validation(name, diagnostics.warnings.map { String(describing: $0) })
+            }
+            guard left.utf8.elementsEqual(right.utf8) else { throw PipelineManifestError.differentModels(name, reference) }
         case .transform(let transformation, let sources, let targets):
             progress(GenerationProgressUpdate(message: "Transforming with \(transformation.moduleURL.lastPathComponent)"))
             var available = state.models

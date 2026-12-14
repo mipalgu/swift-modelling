@@ -244,6 +244,14 @@ introduce each tool step by step.
 - [ModelTyping](https://mipalgu.github.io/swift-modelling/documentation/modeltyping/index.html):
   the model typing checks of `check-compat`
 
+## Model pipeline manifests
+
+Use `try await ModelPipeline.run(manifest: url)` from `ModellingPipeline`
+to register Ecore documents, compose packages and run ordered steps
+from JSON. A validation error or a difference between models stops the
+workflow before the next step. The [manifest example](Sources/ModellingPipeline/ModellingPipeline.docc/ModellingPipeline.md)
+shows how to check the transformation result before saving it.
+
 ## Related Packages
 
 - [swift-ecore](https://mipalgu.github.io/swift-ecore/) - EMF/Ecore metamodelling, OCL, generator models and multi-level modelling ([GitHub](https://github.com/mipalgu/swift-ecore))
