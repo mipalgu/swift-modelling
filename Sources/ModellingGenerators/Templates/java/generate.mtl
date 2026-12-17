@@ -7,7 +7,7 @@
  * are regenerated, members marked as not generated are kept, and members without the tag are kept. The
  * project files follow their own rules, described in the ProjectFiles module.
  **/]
-[module generate('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module generate('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [merge ('/**', '*/', '@generated', '@generated NOT', 'braces', 'files=*.java')/]
 [import JavaNames/]
 [import JavaImports/]

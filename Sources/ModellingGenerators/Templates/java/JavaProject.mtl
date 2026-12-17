@@ -13,7 +13,7 @@
  * not generated; a model project that is shared with an edit or editor project writes no manifest,
  * plugin descriptor or plugin class, as the Eclipse generator does.
  **/]
-[module JavaProject('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module JavaProject('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaDocumentation/]

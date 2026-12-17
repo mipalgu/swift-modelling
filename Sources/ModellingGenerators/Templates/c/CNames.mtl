@@ -7,7 +7,7 @@
  * the names of the generated functions. Language independent name formatting comes from the generator model
  * services.
  **/]
-[module CNames('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module CNames('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 
 [**
  * The language table that the template set bundles: type mappings and reserved words.

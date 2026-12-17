@@ -37,7 +37,7 @@ public interface OrganisationPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/organisation";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/organisation";
 
 	/**
 	 * The package namespace name.

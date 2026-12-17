@@ -9,7 +9,7 @@
  * for the first type that claims it, for types of java.lang and for types of the unit's own package;
  * any other type with a claimed simple name is written with its qualified name.
  **/]
-[module JavaImports('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module JavaImports('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 
 [**

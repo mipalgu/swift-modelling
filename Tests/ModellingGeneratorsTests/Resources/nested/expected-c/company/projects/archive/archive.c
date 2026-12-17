@@ -77,7 +77,7 @@ static const EClassInfo *const ArchivePackage_classes[] = {
 // @generated
 const EPackageInfo ArchivePackage = {
     .name = "archive",
-    .nsURI = "http://swift-modelling.org/test/company/projects/archive",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/company/projects/archive",
     .nsPrefix = "archive",
     .classes = ArchivePackage_classes,
     .classCount = 1

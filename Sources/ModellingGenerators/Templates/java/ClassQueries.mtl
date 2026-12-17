@@ -12,7 +12,7 @@
  * values in fields. Reflective, dynamic and virtual feature delegation, array accessors, packed
  * enumeration flags, setting delegates and the Google Web Toolkit platform are not supported.
  **/]
-[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

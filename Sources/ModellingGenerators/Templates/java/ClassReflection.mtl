@@ -7,7 +7,7 @@
  * eUnset, eIsSet, the mapping between the feature identifiers of mixed in interfaces and those of
  * the class, the invocation of operations by identifier, and toString.
  **/]
-[module ClassReflection('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassReflection('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

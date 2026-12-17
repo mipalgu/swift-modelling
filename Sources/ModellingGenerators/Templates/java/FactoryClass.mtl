@@ -17,7 +17,7 @@
  * parameterised instance types, and the compliance levels below 5.0. A class counts as an extension of
  * the root object interface when the generator model's root interface is the default one.
  **/]
-[module FactoryClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module FactoryClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

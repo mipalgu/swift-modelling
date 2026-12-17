@@ -55,7 +55,7 @@ private:
     // @generated
     CompanyPackage() {
         m_info.name = "company";
-        m_info.nsURI = "http://swift-modelling.org/test/company";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/company";
         m_info.nsPrefix = "company";
         m_info.classes = {
             ClassInfo{"Company", false, {}, {

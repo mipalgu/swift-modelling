@@ -37,7 +37,7 @@ public interface CompanyPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/company";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/company";
 
 	/**
 	 * The package namespace name.

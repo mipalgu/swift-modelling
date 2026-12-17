@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <typemapping:TypeTable xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
-    xmlns:typemapping="http://swift-modelling.org/typemapping/1.0" language="java">
+    xmlns:typemapping="http://mipalgu.github.io/swift-modelling/typemapping/1.0" language="java">
   <mappings modelType="EString" modelPackage="http://www.eclipse.org/emf/2002/Ecore" targetType="java.lang.String" zeroValue="null"/>
   <mappings modelType="EBoolean" modelPackage="http://www.eclipse.org/emf/2002/Ecore" targetType="boolean" boxedType="java.lang.Boolean" zeroValue="false"/>
   <mappings modelType="EBooleanObject" modelPackage="http://www.eclipse.org/emf/2002/Ecore" targetType="java.lang.Boolean" zeroValue="null"/>

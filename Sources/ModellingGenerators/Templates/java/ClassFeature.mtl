@@ -6,7 +6,7 @@
  * accessor methods of the implementation: getters, setters, the methods that keep inverse references
  * in step, and the methods for features that can be unset.
  **/]
-[module ClassFeature('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassFeature('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

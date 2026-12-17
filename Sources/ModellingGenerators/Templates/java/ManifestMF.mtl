@@ -7,7 +7,7 @@
  * not consulted. An existing manifest is not merged with the generated one: it is kept unless generation is forced.
  * The capability entry for generated packages is not written.
  **/]
-[module ManifestMF('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ManifestMF('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaResources/]
 [import JavaProject/]

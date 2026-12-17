@@ -190,7 +190,7 @@ static const EClassInfo *const CompanyPackage_classes[] = {
 // @generated
 const EPackageInfo CompanyPackage = {
     .name = "company",
-    .nsURI = "http://swift-modelling.org/test/company",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/company",
     .nsPrefix = "company",
     .classes = CompanyPackage_classes,
     .classCount = 1

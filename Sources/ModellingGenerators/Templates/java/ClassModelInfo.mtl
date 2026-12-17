@@ -7,7 +7,7 @@
  * queries here collect those settings as text lines, in the order in which the Eclipse generator
  * writes them, for the model tag writer of JavaDocumentation.
  **/]
-[module ClassModelInfo('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassModelInfo('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaTypes/]
 [import JavaDocumentation/]

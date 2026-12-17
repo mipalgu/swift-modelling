@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="datatypes" nsURI="http://swift-modelling.org/test/datatypes" nsPrefix="dt">
+    name="datatypes" nsURI="http://mipalgu.github.io/swift-modelling/test/datatypes" nsPrefix="dt">
   <eClassifiers xsi:type="ecore:EClass" name="Thing"/>
   <eClassifiers xsi:type="ecore:EClass" name="Class"/>
   <eClassifiers xsi:type="ecore:EClass" name="Gizmo">

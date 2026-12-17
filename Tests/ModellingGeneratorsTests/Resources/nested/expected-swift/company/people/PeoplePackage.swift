@@ -64,7 +64,7 @@ public struct PeoplePackage: Sendable {
                     defaultValueLiteral: nil, unsettable: false, derived: false),
             ])
         self.ePackage = EPackage(
-            name: "people", nsURI: "http://swift-modelling.org/test/company/people", nsPrefix: "people",
+            name: "people", nsURI: "http://mipalgu.github.io/swift-modelling/test/company/people", nsPrefix: "people",
             eClassifiers: [
                 class_Person,
                 class_Employee,

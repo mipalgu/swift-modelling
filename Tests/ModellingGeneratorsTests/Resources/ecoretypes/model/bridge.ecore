@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="bridge" nsURI="http://swift-modelling.org/test/bridge" nsPrefix="bridge">
+    name="bridge" nsURI="http://mipalgu.github.io/swift-modelling/test/bridge" nsPrefix="bridge">
   <eClassifiers xsi:type="ecore:EClass" name="Span" eSuperTypes="ecore:EClass http://www.eclipse.org/emf/2002/Ecore#//EObject">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="label"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>

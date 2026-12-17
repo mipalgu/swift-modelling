@@ -48,7 +48,7 @@ public struct ArchivePackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "archive", nsURI: "http://swift-modelling.org/test/company/projects/archive", nsPrefix: "archive",
+            name: "archive", nsURI: "http://mipalgu.github.io/swift-modelling/test/company/projects/archive", nsPrefix: "archive",
             eClassifiers: [
                 class_Record,
             ])

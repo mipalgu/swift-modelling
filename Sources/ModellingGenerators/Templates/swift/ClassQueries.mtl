@@ -6,7 +6,7 @@
  * conforms to, which features it implements itself, how a feature is named and stored, and how a feature
  * reaches its opposite.
  **/]
-[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftTypes/]
 

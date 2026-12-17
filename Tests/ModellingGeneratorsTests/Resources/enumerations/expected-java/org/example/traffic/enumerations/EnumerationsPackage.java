@@ -37,7 +37,7 @@ public interface EnumerationsPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/enumerations";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/enumerations";
 
 	/**
 	 * The package namespace name.

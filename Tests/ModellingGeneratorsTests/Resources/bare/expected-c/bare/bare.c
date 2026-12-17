@@ -60,7 +60,7 @@ static const EClassInfo *const BarePackage_classes[] = {
 // @generated
 const EPackageInfo BarePackage = {
     .name = "bare",
-    .nsURI = "http://swift-modelling.org/test/bare",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/bare",
     .nsPrefix = "bare",
     .classes = BarePackage_classes,
     .classCount = 1

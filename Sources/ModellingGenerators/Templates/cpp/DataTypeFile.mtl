@@ -5,7 +5,7 @@
  * A data type that a model defines becomes an alias of the C++ type that its instance class maps to, so that the
  * features of the model read with the names of the model.
  **/]
-[module DataTypeFile('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module DataTypeFile('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppIncludes/]
 [import CppTypes/]

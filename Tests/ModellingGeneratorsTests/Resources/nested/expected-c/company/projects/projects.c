@@ -179,7 +179,7 @@ static const EClassInfo *const ProjPackage_classes[] = {
 // @generated
 const EPackageInfo ProjPackage = {
     .name = "projects",
-    .nsURI = "http://swift-modelling.org/test/company/projects",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/company/projects",
     .nsPrefix = "projects",
     .classes = ProjPackage_classes,
     .classCount = 1

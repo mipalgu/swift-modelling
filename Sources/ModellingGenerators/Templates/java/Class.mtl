@@ -11,7 +11,7 @@
  * accessors, packed enumeration flags, setting delegates, invariant operations with validation
  * delegates and the Google Web Toolkit platform are not supported.
  **/]
-[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

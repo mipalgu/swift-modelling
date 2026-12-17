@@ -6,7 +6,7 @@
  * the classifiers it uses, and writes them at the position of an emit block. The directives are sorted, so that
  * the headers of the model come before the standard ones, and written once.
  **/]
-[module CppIncludes('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module CppIncludes('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppTypes/]
 

@@ -595,7 +595,7 @@ struct CppModelTextTests {
         #expect(package.contains("    const ClassInfo &bookClass() const { return m_info.classes[2]; }"))
         #expect(package.contains("    const ClassInfo &namedClass() const { return m_info.classes[0]; }"))
         #expect(package.contains(#"        m_info.name = "library";"#))
-        #expect(package.contains(#"        m_info.nsURI = "http://swift-modelling.org/test/library/1.0";"#))
+        #expect(package.contains(#"        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/library/1.0";"#))
         #expect(package.contains(#"        m_info.nsPrefix = "lib";"#))
         #expect(package.contains(#"            ClassInfo{"Named", true, {}, {"#))
         #expect(package.contains(#"            ClassInfo{"Book", false, {"Named", "Lendable"}, {"#))

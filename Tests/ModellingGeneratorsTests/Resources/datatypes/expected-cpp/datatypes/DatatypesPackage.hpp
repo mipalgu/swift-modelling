@@ -65,7 +65,7 @@ private:
     // @generated
     DatatypesPackage() {
         m_info.name = "datatypes";
-        m_info.nsURI = "http://swift-modelling.org/test/datatypes";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/datatypes";
         m_info.nsPrefix = "dt";
         m_info.classes = {
             ClassInfo{"Thing", false, {}, {

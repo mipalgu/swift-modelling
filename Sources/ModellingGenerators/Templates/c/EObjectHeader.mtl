@@ -7,7 +7,7 @@
  * values of many-valued features, and the helper functions that copy text and bytes, grow lists and destroy objects.
  * It does not depend on any model, so every model that is generated into one directory writes the same file.
  **/]
-[module EObjectHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module EObjectHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CIncludes/]

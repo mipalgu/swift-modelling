@@ -207,7 +207,7 @@ public struct ClassesPackage: Sendable {
                     defaultValueLiteral: nil, unsettable: false, derived: false),
             ])
         self.ePackage = EPackage(
-            name: "classes", nsURI: "http://swift-modelling.org/test/classes", nsPrefix: "cls",
+            name: "classes", nsURI: "http://mipalgu.github.io/swift-modelling/test/classes", nsPrefix: "cls",
             eClassifiers: [
                 class_Shape,
                 class_Canvas,

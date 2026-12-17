@@ -6,7 +6,7 @@
  * description itself, which refers to the functions that create and destroy objects of the class. A table that would
  * be empty is left out, because C has no empty arrays, and the description holds the null pointer and a count of zero.
  **/]
-[module ClassDescriptor('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassDescriptor('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CDocumentation/]

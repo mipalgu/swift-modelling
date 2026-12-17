@@ -172,7 +172,7 @@ static const EClassInfo *const DatatypesPackage_classes[] = {
 // @generated
 const EPackageInfo DatatypesPackage = {
     .name = "datatypes",
-    .nsURI = "http://swift-modelling.org/test/datatypes",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/datatypes",
     .nsPrefix = "dt",
     .classes = DatatypesPackage_classes,
     .classCount = 3

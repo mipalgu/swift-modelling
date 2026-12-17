@@ -8,7 +8,7 @@
  * but not defined, so that headers do not include each other for classes. The declarations stand in a block that
  * C++ includes read with C linkage.
  **/]
-[module PackageHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module PackageHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CIncludes/]

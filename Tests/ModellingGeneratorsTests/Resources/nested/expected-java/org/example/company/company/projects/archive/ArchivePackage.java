@@ -36,7 +36,7 @@ public interface ArchivePackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/company/projects/archive";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/company/projects/archive";
 
 	/**
 	 * The package namespace name.

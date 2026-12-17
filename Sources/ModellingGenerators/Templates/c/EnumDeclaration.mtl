@@ -6,7 +6,7 @@
  * stay available, and two functions that convert between the literals and the text that stands for them in a
  * serialised model. An enumeration without literals is a plain integer type.
  **/]
-[module EnumDeclaration('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module EnumDeclaration('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CDocumentation/]

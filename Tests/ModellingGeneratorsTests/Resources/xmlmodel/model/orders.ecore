@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="orders" nsURI="http://swift-modelling.org/test/orders/1.0" nsPrefix="orders">
+    name="orders" nsURI="http://mipalgu.github.io/swift-modelling/test/orders/1.0" nsPrefix="orders">
   <eClassifiers xsi:type="ecore:EClass" name="Order">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="reference"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">

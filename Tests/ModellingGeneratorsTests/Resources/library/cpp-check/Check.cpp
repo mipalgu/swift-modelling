@@ -167,7 +167,7 @@ void checkEnumeration() {
 void checkDescription() {
     const library::LibraryPackage &package = library::LibraryPackage::instance();
     check(package.name() == "library", "package name");
-    check(package.nsURI() == "http://swift-modelling.org/test/library/1.0", "package URI");
+    check(package.nsURI() == "http://mipalgu.github.io/swift-modelling/test/library/1.0", "package URI");
     check(package.nsPrefix() == "lib", "package prefix");
     check(package.info().classes.size() == 5, "every class is described");
     check(package.namedClass().isAbstract && package.lendableClass().isAbstract, "abstract classes are marked");

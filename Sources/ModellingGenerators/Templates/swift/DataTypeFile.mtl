@@ -5,7 +5,7 @@
  * A data type that a model defines becomes a type alias of the Swift type that its instance class maps to, so that
  * the properties of the model read with the names of the model.
  **/]
-[module DataTypeFile('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module DataTypeFile('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftImports/]
 [import SwiftTypes/]

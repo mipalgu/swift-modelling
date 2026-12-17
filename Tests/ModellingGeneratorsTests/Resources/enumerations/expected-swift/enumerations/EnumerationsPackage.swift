@@ -86,7 +86,7 @@ public struct EnumerationsPackage: Sendable {
                     defaultValueLiteral: nil, unsettable: false, derived: false),
             ])
         self.ePackage = EPackage(
-            name: "enumerations", nsURI: "http://swift-modelling.org/test/enumerations", nsPrefix: "enums",
+            name: "enumerations", nsURI: "http://mipalgu.github.io/swift-modelling/test/enumerations", nsPrefix: "enums",
             eClassifiers: [
                 class_Light,
                 enum_Colour,

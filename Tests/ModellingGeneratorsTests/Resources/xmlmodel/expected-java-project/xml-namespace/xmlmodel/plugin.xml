@@ -9,7 +9,7 @@
    <extension point="org.eclipse.emf.ecore.generated_package">
       <!-- @generated xmlmodel -->
       <package
-            uri="http://swift-modelling.org/test/orders/1.0"
+            uri="http://mipalgu.github.io/swift-modelling/test/orders/1.0"
             class="org.example.orders.OrdersPackage"/>
    </extension>
 

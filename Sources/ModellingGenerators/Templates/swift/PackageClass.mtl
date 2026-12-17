@@ -6,7 +6,7 @@
  * metaclass of every class, the enumerations and the data types, and offers each of them as a property. The
  * objects of the package use these metaclasses to answer the reflective methods of the runtime.
  **/]
-[module PackageClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module PackageClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftImports/]
 [import SwiftTypes/]

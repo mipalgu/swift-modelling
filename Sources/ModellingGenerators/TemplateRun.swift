@@ -54,6 +54,11 @@ package enum TemplateRun {
 
     /// Loads the data models of a template set and registers their metamodels.
     ///
+    /// A metamodel is registered under each namespace URI that
+    /// ``ModellingNamespace/acceptedURIs(for:)`` accepts for its own, so that a model naming the
+    /// same path under ``ModellingNamespace/earlierPrefix`` or ``ModellingNamespace/prefix`` is read
+    /// as an instance of it.
+    ///
     /// - Parameters:
     ///   - set: The assembled template set.
     ///   - resourceSet: The resource set that receives the models and their metamodels.
@@ -69,7 +74,9 @@ package enum TemplateRun {
             do {
                 let metamodelResource = try await resourceSet.loadEcoreResource(uri: metamodelURL.absoluteString)
                 for case let package as EPackage in await metamodelResource.getRootObjects() {
-                    await resourceSet.registerMetamodel(package, uri: package.nsURI)
+                    for uri in ModellingNamespace.acceptedURIs(for: package.nsURI) {
+                        await resourceSet.registerMetamodel(package, uri: uri)
+                    }
                 }
                 let model = try await resourceSet.loadXMIResource(uri: modelURL.absoluteString)
                 result.roots[entry.name] = await model.getRootObjects().compactMap { $0 as? DynamicEObject }

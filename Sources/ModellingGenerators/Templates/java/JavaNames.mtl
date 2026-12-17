@@ -7,7 +7,7 @@
  * names and the constants generated for enumeration literals. Language independent name formatting
  * (capitalisation, word splitting) comes from the generator model services.
  **/]
-[module JavaNames('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module JavaNames('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 
 [**
  * The language table that the template set bundles: type mappings, reserved words and implicit types.

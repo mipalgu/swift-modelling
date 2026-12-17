@@ -78,7 +78,7 @@ public struct BridgePackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "bridge", nsURI: "http://swift-modelling.org/test/bridge", nsPrefix: "bridge",
+            name: "bridge", nsURI: "http://mipalgu.github.io/swift-modelling/test/bridge", nsPrefix: "bridge",
             eClassifiers: [
                 class_Span,
             ])

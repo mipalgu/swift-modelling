@@ -6,7 +6,7 @@
  * feature that they are given and read or write the property of the same name. Many-valued features travel as
  * arrays of Ecore values.
  **/]
-[module ClassReflection('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassReflection('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftTypes/]
 [import SwiftDocumentation/]

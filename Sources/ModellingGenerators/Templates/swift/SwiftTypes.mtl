@@ -7,7 +7,7 @@
  * feature is stored: as a value that always exists, as an optional value, as an array, or as a weak
  * reference. They also turn the default value literal of a model into a Swift expression.
  **/]
-[module SwiftTypes('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module SwiftTypes('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftDocumentation/]
 

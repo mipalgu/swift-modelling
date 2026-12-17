@@ -73,7 +73,7 @@ public struct MapsPackage: Sendable {
                     defaultValueLiteral: nil, unsettable: false, derived: false),
             ])
         self.ePackage = EPackage(
-            name: "maps", nsURI: "http://swift-modelling.org/test/maps", nsPrefix: "maps",
+            name: "maps", nsURI: "http://mipalgu.github.io/swift-modelling/test/maps", nsPrefix: "maps",
             eClassifiers: [
                 class_Dictionary,
                 class_StringToIntEntry,

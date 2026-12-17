@@ -36,7 +36,7 @@ public interface PeoplePackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/company/people";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/company/people";
 
 	/**
 	 * The package namespace name.

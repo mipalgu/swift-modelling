@@ -55,7 +55,7 @@ private:
     // @generated
     BarePackage() {
         m_info.name = "bare";
-        m_info.nsURI = "http://swift-modelling.org/test/bare";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/bare";
         m_info.nsPrefix = "bare";
         m_info.classes = {
             ClassInfo{"Thing", false, {}, {

@@ -85,7 +85,7 @@ private:
     // @generated
     CnamesPackage() {
         m_info.name = "cnames";
-        m_info.nsURI = "http://swift-modelling.org/test/cnames";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/cnames";
         m_info.nsPrefix = "cn";
         m_info.classes = {
             ClassInfo{"Vehicle", false, {}, {

@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="company" nsURI="http://swift-modelling.org/test/company" nsPrefix="company">
+    name="company" nsURI="http://mipalgu.github.io/swift-modelling/test/company" nsPrefix="company">
   <eClassifiers xsi:type="ecore:EClass" name="Company">
     <eStructuralFeatures xsi:type="ecore:EAttribute" name="name"
         eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -11,7 +11,7 @@
     <eStructuralFeatures xsi:type="ecore:EReference" name="projects" upperBound="-1"
         eType="#//projects/Project" containment="true"/>
   </eClassifiers>
-  <eSubpackages name="people" nsURI="http://swift-modelling.org/test/company/people" nsPrefix="people">
+  <eSubpackages name="people" nsURI="http://mipalgu.github.io/swift-modelling/test/company/people" nsPrefix="people">
     <eClassifiers xsi:type="ecore:EClass" name="Person" abstract="true">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="name"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -21,7 +21,7 @@
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EDouble"/>
     </eClassifiers>
   </eSubpackages>
-  <eSubpackages name="projects" nsURI="http://swift-modelling.org/test/company/projects" nsPrefix="projects">
+  <eSubpackages name="projects" nsURI="http://mipalgu.github.io/swift-modelling/test/company/projects" nsPrefix="projects">
     <eClassifiers xsi:type="ecore:EClass" name="Project">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="title"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"/>
@@ -34,7 +34,7 @@
       <eLiterals name="Active" value="1"/>
       <eLiterals name="Finished" value="2"/>
     </eClassifiers>
-    <eSubpackages name="archive" nsURI="http://swift-modelling.org/test/company/projects/archive" nsPrefix="archive">
+    <eSubpackages name="archive" nsURI="http://mipalgu.github.io/swift-modelling/test/company/projects/archive" nsPrefix="archive">
       <eClassifiers xsi:type="ecore:EClass" name="Record">
         <eStructuralFeatures xsi:type="ecore:EReference" name="project" eType="#//projects/Project"/>
       </eClassifiers>

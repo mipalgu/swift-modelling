@@ -6,7 +6,7 @@
  * description of every class: the names of its supertypes and of its features with their kinds and types. The
  * objects of the package return these descriptions as their class.
  **/]
-[module PackageClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module PackageClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppIncludes/]
 [import CppTypes/]

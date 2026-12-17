@@ -55,7 +55,7 @@ private:
     // @generated
     DeletePackage() {
         m_info.name = "delete";
-        m_info.nsURI = "http://swift-modelling.org/test/cnames/delete";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/cnames/delete";
         m_info.nsPrefix = "del";
         m_info.classes = {
             ClassInfo{"Wheel", false, {}, {

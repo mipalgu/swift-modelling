@@ -10,7 +10,7 @@
  * (2.7 and later) at any compliance level, and the generic form from compliance level 5.0.
  * Classes that map to external interfaces and generic super types with bounds are not specialised.
  **/]
-[module SwitchClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module SwitchClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

@@ -35,7 +35,7 @@ public interface BarePackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/bare";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/bare";
 
 	/**
 	 * The package namespace name.

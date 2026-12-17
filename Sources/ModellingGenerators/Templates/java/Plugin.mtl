@@ -9,7 +9,7 @@
  * This template writes the form for compliance level 5.0 and higher. The web toolkit form omits the
  * platform plugin implementation, as the Eclipse generator does.
  **/]
-[module Plugin('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module Plugin('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import Header/]

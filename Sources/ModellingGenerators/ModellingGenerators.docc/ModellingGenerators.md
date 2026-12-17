@@ -81,6 +81,7 @@ print(result.files.count)
 - ``TemplateSet``
 - ``TemplateSetDescriptor``
 - ``TemplateSetConstants``
+- ``ModellingNamespace``
 
 ### Template services
 

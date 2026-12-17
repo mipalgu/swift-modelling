@@ -55,7 +55,7 @@ private:
     // @generated
     EnumerationsPackage() {
         m_info.name = "enumerations";
-        m_info.nsURI = "http://swift-modelling.org/test/enumerations";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/enumerations";
         m_info.nsPrefix = "enums";
         m_info.classes = {
             ClassInfo{"Light", false, {}, {

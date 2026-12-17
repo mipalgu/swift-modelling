@@ -6,7 +6,7 @@
  * features, inherited ones included, and the declarations of the functions that create and destroy its objects and
  * read and change its features. Every class gets the declaration of the constant that describes it.
  **/]
-[module ClassHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CDocumentation/]

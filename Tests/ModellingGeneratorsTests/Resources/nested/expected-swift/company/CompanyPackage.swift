@@ -64,7 +64,7 @@ public struct CompanyPackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "company", nsURI: "http://swift-modelling.org/test/company", nsPrefix: "company",
+            name: "company", nsURI: "http://mipalgu.github.io/swift-modelling/test/company", nsPrefix: "company",
             eClassifiers: [
                 class_Company,
             ])

@@ -9,7 +9,7 @@
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/library/1.0"
+            uri="http://mipalgu.github.io/swift-modelling/test/library/1.0"
             class="org.example.library.LibraryPackage"/>
    </extension>
 

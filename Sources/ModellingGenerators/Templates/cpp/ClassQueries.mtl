@@ -6,7 +6,7 @@
  * features it declares or implements, how the accessors of a feature are named, and which classes its header
  * declares ahead of use.
  **/]
-[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassQueries('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppTypes/]
 

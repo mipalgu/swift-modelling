@@ -354,7 +354,7 @@ struct SwiftModelTextTests {
         #expect(package.contains("eSuperTypes: [class_Named, class_Lendable],"))
         #expect(package.contains("opposite: featureID_Writer_books,"))
         #expect(package.contains("container: true),"))
-        #expect(package.contains(#"nsURI: "http://swift-modelling.org/test/library/1.0", nsPrefix: "lib","#))
+        #expect(package.contains(#"nsURI: "http://mipalgu.github.io/swift-modelling/test/library/1.0", nsPrefix: "lib","#))
         #expect(package.contains("lowerBound: 1, upperBound: 1,"))
         #expect(package.contains("lowerBound: 0, upperBound: -1,"))
         #expect(package.contains(#"defaultValueLiteral: "14","#))

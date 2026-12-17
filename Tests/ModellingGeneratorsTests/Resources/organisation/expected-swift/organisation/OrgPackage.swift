@@ -116,7 +116,7 @@ public struct OrgPackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "organisation", nsURI: "http://swift-modelling.org/test/organisation", nsPrefix: "org",
+            name: "organisation", nsURI: "http://mipalgu.github.io/swift-modelling/test/organisation", nsPrefix: "org",
             eClassifiers: [
                 class_Person,
                 class_Team,

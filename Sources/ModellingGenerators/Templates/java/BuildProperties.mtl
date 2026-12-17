@@ -5,7 +5,7 @@
  * The file lists what goes into the binary build, the source folder and the output folder. Its first
  * line is a comment that carries the copyright text, or is empty.
  **/]
-[module BuildProperties('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module BuildProperties('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import Header/]
 [import JavaDocumentation/]

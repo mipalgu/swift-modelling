@@ -52,7 +52,7 @@ func ecoreDocument(name: String = "sample", body: String) -> String {
     <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-        name="\(name)" nsURI="http://swift-modelling.org/test/\(name)" nsPrefix="\(name)">
+        name="\(name)" nsURI="http://mipalgu.github.io/swift-modelling/test/\(name)" nsPrefix="\(name)">
     \(body)
     </ecore:EPackage>
     """
@@ -330,7 +330,7 @@ struct GenModelImportTests {
     func xmlTypeNamespace() async throws {
         let document = ecoreDocument(body: #"<eClassifiers xsi:type="ecore:EClass" name="Thing"/>"#)
             .replacingOccurrences(
-                of: "http://swift-modelling.org/test/sample",
+                of: "http://mipalgu.github.io/swift-modelling/test/sample",
                 with: GenModelImportConstants.xmlTypeNsURI)
         let url = try writeEcore(document)
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent().deletingLastPathComponent()) }

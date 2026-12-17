@@ -60,7 +60,7 @@ private:
     // @generated
     PeoplePackage() {
         m_info.name = "people";
-        m_info.nsURI = "http://swift-modelling.org/test/company/people";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/company/people";
         m_info.nsPrefix = "people";
         m_info.classes = {
             ClassInfo{"Person", true, {}, {

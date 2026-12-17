@@ -6,7 +6,7 @@
  * every file of its kind uses, and writes them as include directives at the position of an emit block. The
  * directives are sorted, so that the headers of the generated code come before those of the standard library.
  **/]
-[module CIncludes('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module CIncludes('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 

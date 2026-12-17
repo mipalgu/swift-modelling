@@ -73,7 +73,7 @@ public struct ProjPackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "projects", nsURI: "http://swift-modelling.org/test/company/projects", nsPrefix: "projects",
+            name: "projects", nsURI: "http://mipalgu.github.io/swift-modelling/test/company/projects", nsPrefix: "projects",
             eClassifiers: [
                 class_Project,
                 enum_Status,

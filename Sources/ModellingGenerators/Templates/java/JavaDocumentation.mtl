@@ -6,7 +6,7 @@
  * documentation comments, API tags taken from model documentation, escaped string literals and the
  * markers that tell a tool not to externalise strings.
  **/]
-[module JavaDocumentation('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module JavaDocumentation('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import Header/]
 

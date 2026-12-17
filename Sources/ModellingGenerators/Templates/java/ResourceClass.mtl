@@ -10,7 +10,7 @@
  * data type converter loading that the Eclipse generator writes for packages whose data type
  * converters are on and that have a document root, or that are the XML type package, are not written.
  **/]
-[module ResourceClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ResourceClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import Header/]

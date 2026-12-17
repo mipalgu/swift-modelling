@@ -352,7 +352,7 @@ static const EClassInfo *const OrgPackage_classes[] = {
 // @generated
 const EPackageInfo OrgPackage = {
     .name = "organisation",
-    .nsURI = "http://swift-modelling.org/test/organisation",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/organisation",
     .nsPrefix = "org",
     .classes = OrgPackage_classes,
     .classCount = 3

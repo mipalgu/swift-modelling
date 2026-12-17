@@ -6,7 +6,7 @@
  * one case for each literal that is the first to carry its value, a static constant for every literal that repeats
  * a value, and the conversion from and to the text of the literals.
  **/]
-[module EnumClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module EnumClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftImports/]
 [import SwiftDocumentation/]

@@ -11,7 +11,7 @@
  * model snapshot has no native operations. A generator operation is paired with the Ecore operation
  * at the same position in its class.
  **/]
-[module PackageNames('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module PackageNames('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

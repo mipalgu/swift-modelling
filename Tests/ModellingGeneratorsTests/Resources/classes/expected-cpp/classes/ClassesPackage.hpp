@@ -70,7 +70,7 @@ private:
     // @generated
     ClassesPackage() {
         m_info.name = "classes";
-        m_info.nsURI = "http://swift-modelling.org/test/classes";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/classes";
         m_info.nsPrefix = "cls";
         m_info.classes = {
             ClassInfo{"Shape", true, {}, {

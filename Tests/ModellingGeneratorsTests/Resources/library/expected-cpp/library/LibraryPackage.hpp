@@ -77,7 +77,7 @@ private:
     // @generated
     LibraryPackage() {
         m_info.name = "library";
-        m_info.nsURI = "http://swift-modelling.org/test/library/1.0";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/library/1.0";
         m_info.nsPrefix = "lib";
         m_info.classes = {
             ClassInfo{"Named", true, {}, {

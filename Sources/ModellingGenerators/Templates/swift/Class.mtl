@@ -8,7 +8,7 @@
  * lock guards, offers a property for every feature it declares or inherits, and implements the reflective methods
  * of the runtime. A class that other classes extend has a final class whose name carries a suffix.
  **/]
-[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 [import SwiftImports/]
 [import SwiftTypes/]

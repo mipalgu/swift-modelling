@@ -169,7 +169,7 @@ static const EClassInfo *const BridgePackage_classes[] = {
 // @generated
 const EPackageInfo BridgePackage = {
     .name = "bridge",
-    .nsURI = "http://swift-modelling.org/test/bridge",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/bridge",
     .nsPrefix = "bridge",
     .classes = BridgePackage_classes,
     .classCount = 1

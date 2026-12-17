@@ -50,7 +50,7 @@ private:
     // @generated
     DocumentedPackage() {
         m_info.name = "documented";
-        m_info.nsURI = "http://swift-modelling.org/test/documented";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/documented";
         m_info.nsPrefix = "doc";
         m_info.classes = {
         };

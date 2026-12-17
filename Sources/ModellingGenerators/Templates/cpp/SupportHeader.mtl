@@ -6,7 +6,7 @@
  * packages. It does not depend on any model, so that the same text is written for every generator model and
  * several models can share one output directory.
  **/]
-[module SupportHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module SupportHeader('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppIncludes/]
 [import CppTypes/]

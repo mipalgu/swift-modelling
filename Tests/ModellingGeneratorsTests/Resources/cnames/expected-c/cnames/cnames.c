@@ -1357,7 +1357,7 @@ static const EClassInfo *const CnamesPackage_classes[] = {
 // @generated
 const EPackageInfo CnamesPackage = {
     .name = "cnames",
-    .nsURI = "http://swift-modelling.org/test/cnames",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/cnames",
     .nsPrefix = "cn",
     .classes = CnamesPackage_classes,
     .classCount = 7

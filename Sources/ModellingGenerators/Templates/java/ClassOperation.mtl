@@ -6,7 +6,7 @@
  * that the model supplies in the body annotation of the operation, or a body that throws an exception
  * for the author of the model to replace.
  **/]
-[module ClassOperation('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassOperation('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaTypes/]

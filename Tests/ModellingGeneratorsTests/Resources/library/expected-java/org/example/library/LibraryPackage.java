@@ -42,7 +42,7 @@ public interface LibraryPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/library/1.0";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/library/1.0";
 
 	/**
 	 * The package namespace name.

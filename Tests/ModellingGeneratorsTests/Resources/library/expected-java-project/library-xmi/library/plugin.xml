@@ -9,7 +9,7 @@
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/library/1.0"
+            uri="http://mipalgu.github.io/swift-modelling/test/library/1.0"
             class="org.example.library.LibraryPackage"/>
    </extension>
 
@@ -27,7 +27,7 @@
             name="%_UI_Library_content_type"
             priority="normal">
          <describer class="org.eclipse.emf.ecore.xmi.impl.RootXMLContentHandlerImpl$Describer">
-            <parameter name="namespace" value="http://swift-modelling.org/test/library/1.0"/>
+            <parameter name="namespace" value="http://mipalgu.github.io/swift-modelling/test/library/1.0"/>
             <parameter name="kind" value="xmi"/>
          </describer>
       </content-type>

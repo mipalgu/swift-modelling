@@ -35,7 +35,7 @@ public interface DocumentedPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/documented";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/documented";
 
 	/**
 	 * The package namespace name.

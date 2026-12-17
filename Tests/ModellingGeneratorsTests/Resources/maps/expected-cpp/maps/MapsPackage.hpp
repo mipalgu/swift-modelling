@@ -60,7 +60,7 @@ private:
     // @generated
     MapsPackage() {
         m_info.name = "maps";
-        m_info.nsURI = "http://swift-modelling.org/test/maps";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/maps";
         m_info.nsPrefix = "maps";
         m_info.classes = {
             ClassInfo{"Dictionary", false, {}, {

@@ -578,7 +578,7 @@ static const EClassInfo *const ClassesPackage_classes[] = {
 // @generated
 const EPackageInfo ClassesPackage = {
     .name = "classes",
-    .nsURI = "http://swift-modelling.org/test/classes",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/classes",
     .nsPrefix = "cls",
     .classes = ClassesPackage_classes,
     .classCount = 4

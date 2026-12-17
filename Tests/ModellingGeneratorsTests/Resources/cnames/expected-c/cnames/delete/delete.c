@@ -96,7 +96,7 @@ static const EClassInfo *const DeletePackage_classes[] = {
 // @generated
 const EPackageInfo DeletePackage = {
     .name = "delete",
-    .nsURI = "http://swift-modelling.org/test/cnames/delete",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/cnames/delete",
     .nsPrefix = "del",
     .classes = DeletePackage_classes,
     .classCount = 1

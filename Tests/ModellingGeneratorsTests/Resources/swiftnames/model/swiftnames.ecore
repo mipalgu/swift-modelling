@@ -2,7 +2,7 @@
 <ecore:EPackage xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
-    name="swiftnames" nsURI="http://swift-modelling.org/test/swiftnames" nsPrefix="sn">
+    name="swiftnames" nsURI="http://mipalgu.github.io/swift-modelling/test/swiftnames" nsPrefix="sn">
   <eClassifiers xsi:type="ecore:EClass" name="Type" abstract="true">
     <eAnnotations source="http://www.eclipse.org/emf/2002/GenModel">
       <details key="documentation" value="A kind of thing.&#xA;&#xA;The name of this class is a word that Swift reserves."/>
@@ -98,7 +98,7 @@
   </eClassifiers>
   <eClassifiers xsi:type="ecore:EEnum" name="Mood"/>
   <eClassifiers xsi:type="ecore:EDataType" name="Stamp" instanceClassName="java.util.Date"/>
-  <eSubpackages name="parts" nsURI="http://swift-modelling.org/test/swiftnames/parts" nsPrefix="parts">
+  <eSubpackages name="parts" nsURI="http://mipalgu.github.io/swift-modelling/test/swiftnames/parts" nsPrefix="parts">
     <eClassifiers xsi:type="ecore:EClass" name="Wheel">
       <eStructuralFeatures xsi:type="ecore:EAttribute" name="size"
           eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"/>

@@ -40,7 +40,7 @@ public interface ClassesPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/classes";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/classes";
 
 	/**
 	 * The package namespace name.

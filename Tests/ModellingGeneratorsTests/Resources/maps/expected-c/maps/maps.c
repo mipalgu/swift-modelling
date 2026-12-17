@@ -199,7 +199,7 @@ static const EClassInfo *const MapsPackage_classes[] = {
 // @generated
 const EPackageInfo MapsPackage = {
     .name = "maps",
-    .nsURI = "http://swift-modelling.org/test/maps",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/maps",
     .nsPrefix = "maps",
     .classes = MapsPackage_classes,
     .classCount = 2

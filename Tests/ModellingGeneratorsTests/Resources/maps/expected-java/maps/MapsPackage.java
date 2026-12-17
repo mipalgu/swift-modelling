@@ -37,7 +37,7 @@ public interface MapsPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/maps";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/maps";
 
 	/**
 	 * The package namespace name.

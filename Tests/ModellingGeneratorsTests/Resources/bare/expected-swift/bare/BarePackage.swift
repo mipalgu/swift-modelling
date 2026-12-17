@@ -39,7 +39,7 @@ public struct BarePackage: Sendable {
             eStructuralFeatures: [
             ])
         self.ePackage = EPackage(
-            name: "bare", nsURI: "http://swift-modelling.org/test/bare", nsPrefix: "bare",
+            name: "bare", nsURI: "http://mipalgu.github.io/swift-modelling/test/bare", nsPrefix: "bare",
             eClassifiers: [
                 class_Thing,
             ])

@@ -37,7 +37,7 @@ public interface BridgePackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/bridge";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/bridge";
 
 	/**
 	 * The package namespace name.

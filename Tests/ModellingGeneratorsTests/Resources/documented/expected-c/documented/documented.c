@@ -44,7 +44,7 @@ bool Level_from_literal(const char *literal, Level *value) {
 // @generated
 const EPackageInfo DocumentedPackage = {
     .name = "documented",
-    .nsURI = "http://swift-modelling.org/test/documented",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/documented",
     .nsPrefix = "doc",
     .classes = NULL,
     .classCount = 0

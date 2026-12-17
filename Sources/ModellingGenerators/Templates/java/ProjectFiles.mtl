@@ -13,7 +13,7 @@
  * files are written in the ISO-8859-1 character set with Unicode escapes for the characters beyond it, as the
  * Eclipse generator writes them. None of these files is merged like Java code.
  **/]
-[module ProjectFiles('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ProjectFiles('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaResources/]

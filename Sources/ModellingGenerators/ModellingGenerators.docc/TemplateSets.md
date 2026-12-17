@@ -119,6 +119,8 @@ The Swift set keeps its type table in `swift-types.xmi`, described by `TypeMappi
 
 The `c` and `cpp` sets keep their tables in `c-types.xmi` and `cpp-types.xmi`. Besides the target type, zero value, header (`module`) and literal style, a C mapping names the way a value is stored (`storage`: scalar, string, bytes or pointer) and the type of a parameter, and a C++ mapping says whether a value is passed by value (`byValue`). Their reserved words are keywords of the language and names that would hide a standard type or a generated name; all of them get a trailing underscore.
 
+Each bundled `TypeMapping.ecore` declares the namespace `http://mipalgu.github.io/swift-modelling/typemapping/1.0` (``ModellingNamespace/typeMapping``), which the type tables and the headers of the modules that read them name as well. A table or a type mapping metamodel given with `--template-path` that names the earlier namespace `http://swift-modelling.org/typemapping/1.0` is read in the same way.
+
 ### Services for templates
 
 ``GenModelServices`` offers language-neutral services on the objects of the generator model; ``GenModelServiceName`` lists the names. The services wrap the generator model facade, so they carry no knowledge of any language.

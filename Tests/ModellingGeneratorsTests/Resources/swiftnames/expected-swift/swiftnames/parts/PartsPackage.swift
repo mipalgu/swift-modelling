@@ -88,7 +88,7 @@ public struct PartsPackage: Sendable {
             eStructuralFeatures: [
             ])
         self.ePackage = EPackage(
-            name: "parts", nsURI: "http://swift-modelling.org/test/swiftnames/parts", nsPrefix: "parts",
+            name: "parts", nsURI: "http://mipalgu.github.io/swift-modelling/test/swiftnames/parts", nsPrefix: "parts",
             eClassifiers: [
                 class_Wheel,
                 class_Self,

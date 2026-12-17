@@ -38,7 +38,7 @@ public interface ProjPackage extends EPackage {
 	 * <!-- end-user-doc -->
 	 * @generated
 	 */
-	String eNS_URI = "http://swift-modelling.org/test/company/projects";
+	String eNS_URI = "http://mipalgu.github.io/swift-modelling/test/company/projects";
 
 	/**
 	 * The package namespace name.

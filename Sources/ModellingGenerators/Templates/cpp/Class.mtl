@@ -8,7 +8,7 @@
  * and concrete classes never derive from each other, so every object has one copy of each base and one set of
  * storage. A class that other classes extend has a concrete class whose name carries a suffix.
  **/]
-[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module Class('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppIncludes/]
 [import CppTypes/]

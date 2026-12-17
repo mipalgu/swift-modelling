@@ -195,7 +195,7 @@ public struct LibraryPackage: Sendable {
                     container: false),
             ])
         self.ePackage = EPackage(
-            name: "library", nsURI: "http://swift-modelling.org/test/library/1.0", nsPrefix: "lib",
+            name: "library", nsURI: "http://mipalgu.github.io/swift-modelling/test/library/1.0", nsPrefix: "lib",
             eClassifiers: [
                 class_Named,
                 class_Lendable,

@@ -5,7 +5,7 @@
  * The queries here write the pieces that surround generated declarations: documentation comments taken from
  * the documentation of the model, the tag that marks a member as generated, and string literals with their escapes.
  **/]
-[module SwiftDocumentation('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module SwiftDocumentation('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import SwiftNames/]
 
 [comment Literals and escapes /]

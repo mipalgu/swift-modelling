@@ -187,7 +187,7 @@ static const EClassInfo *const EnumerationsPackage_classes[] = {
 // @generated
 const EPackageInfo EnumerationsPackage = {
     .name = "enumerations",
-    .nsURI = "http://swift-modelling.org/test/enumerations",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/enumerations",
     .nsPrefix = "enums",
     .classes = EnumerationsPackage_classes,
     .classCount = 1

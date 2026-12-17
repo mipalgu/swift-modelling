@@ -6,7 +6,7 @@
  * change its features. Strings and byte arrays are copied when they are stored, contained objects are destroyed with
  * the object that contains them, and every allocation is checked. The size of a list cannot overflow.
  **/]
-[module ClassSource('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module ClassSource('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CNames/]
 [import CTypes/]
 [import CDocumentation/]

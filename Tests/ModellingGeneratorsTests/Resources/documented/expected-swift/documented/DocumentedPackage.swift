@@ -39,7 +39,7 @@ public struct DocumentedPackage: Sendable {
                 EEnumLiteral(name: "Old", value: 2, literal: "Old"),
             ])
         self.ePackage = EPackage(
-            name: "documented", nsURI: "http://swift-modelling.org/test/documented", nsPrefix: "doc",
+            name: "documented", nsURI: "http://mipalgu.github.io/swift-modelling/test/documented", nsPrefix: "doc",
             eClassifiers: [
                 enum_Level,
             ])

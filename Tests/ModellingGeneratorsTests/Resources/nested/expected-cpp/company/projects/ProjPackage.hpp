@@ -55,7 +55,7 @@ private:
     // @generated
     ProjPackage() {
         m_info.name = "projects";
-        m_info.nsURI = "http://swift-modelling.org/test/company/projects";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/company/projects";
         m_info.nsPrefix = "projects";
         m_info.classes = {
             ClassInfo{"Project", false, {}, {

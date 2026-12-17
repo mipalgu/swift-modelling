@@ -156,7 +156,7 @@ static void checkOwnership(void) {
 /// Checks the descriptions of the classes and of the package.
 static void checkDescriptions(void) {
     CHECK(strcmp(LibraryPackage.name, "library") == 0);
-    CHECK(strcmp(LibraryPackage.nsURI, "http://swift-modelling.org/test/library/1.0") == 0);
+    CHECK(strcmp(LibraryPackage.nsURI, "http://mipalgu.github.io/swift-modelling/test/library/1.0") == 0);
     CHECK(strcmp(LibraryPackage.nsPrefix, "lib") == 0);
     CHECK(LibraryPackage.classCount == 5);
     CHECK(strcmp(Book_class.name, "Book") == 0);

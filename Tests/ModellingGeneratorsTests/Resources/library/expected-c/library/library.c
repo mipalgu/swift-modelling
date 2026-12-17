@@ -615,7 +615,7 @@ static const EClassInfo *const LibraryPackage_classes[] = {
 // @generated
 const EPackageInfo LibraryPackage = {
     .name = "library",
-    .nsURI = "http://swift-modelling.org/test/library/1.0",
+    .nsURI = "http://mipalgu.github.io/swift-modelling/test/library/1.0",
     .nsPrefix = "lib",
     .classes = LibraryPackage_classes,
     .classCount = 5

@@ -9,7 +9,7 @@
  * Packages whose extended metadata comes from other packages than their own are treated by looking at
  * the package itself only, as the Eclipse generator does.
  **/]
-[module JavaResources('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module JavaResources('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import JavaNames/]
 [import JavaImports/]
 [import JavaDocumentation/]

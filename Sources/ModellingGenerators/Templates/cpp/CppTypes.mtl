@@ -8,7 +8,7 @@
  * they contain and weak pointers to the objects they merely refer to. They also turn the default value literal of
  * a model into a C++ expression.
  **/]
-[module CppTypes('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module CppTypes('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppDocumentation/]
 

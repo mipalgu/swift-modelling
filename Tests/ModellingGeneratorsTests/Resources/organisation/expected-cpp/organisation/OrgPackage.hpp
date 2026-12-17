@@ -65,7 +65,7 @@ private:
     // @generated
     OrgPackage() {
         m_info.name = "organisation";
-        m_info.nsURI = "http://swift-modelling.org/test/organisation";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/organisation";
         m_info.nsPrefix = "org";
         m_info.classes = {
             ClassInfo{"Person", false, {}, {

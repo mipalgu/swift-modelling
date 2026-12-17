@@ -90,7 +90,7 @@ public struct DatatypesPackage: Sendable {
             eStructuralFeatures: [
             ])
         self.ePackage = EPackage(
-            name: "datatypes", nsURI: "http://swift-modelling.org/test/datatypes", nsPrefix: "dt",
+            name: "datatypes", nsURI: "http://mipalgu.github.io/swift-modelling/test/datatypes", nsPrefix: "dt",
             eClassifiers: [
                 class_Thing,
                 class_Class,

@@ -393,7 +393,7 @@ public struct SwiftnamesPackage: Sendable {
                     defaultValueLiteral: nil, unsettable: false, derived: false),
             ])
         self.ePackage = EPackage(
-            name: "swiftnames", nsURI: "http://swift-modelling.org/test/swiftnames", nsPrefix: "sn",
+            name: "swiftnames", nsURI: "http://mipalgu.github.io/swift-modelling/test/swiftnames", nsPrefix: "sn",
             eClassifiers: [
                 class_Type,
                 class_Vehicle,

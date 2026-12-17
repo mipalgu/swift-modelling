@@ -55,7 +55,7 @@ private:
     // @generated
     BridgePackage() {
         m_info.name = "bridge";
-        m_info.nsURI = "http://swift-modelling.org/test/bridge";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/bridge";
         m_info.nsPrefix = "bridge";
         m_info.classes = {
             ClassInfo{"Span", false, {}, {

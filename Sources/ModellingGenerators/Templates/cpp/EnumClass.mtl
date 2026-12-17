@@ -6,7 +6,7 @@
  * the functions that convert a value to the text of its literal and the text of a literal to a value. Literals that
  * repeat a value are enumerators with the same value.
  **/]
-[module EnumClass('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+[module EnumClass('http://www.eclipse.org/emf/2002/GenModel', 'http://mipalgu.github.io/swift-modelling/typemapping/1.0')/]
 [import CppNames/]
 [import CppIncludes/]
 [import CppTypes/]

@@ -8,7 +8,7 @@
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/company"
+            uri="http://mipalgu.github.io/swift-modelling/test/company"
             class="org.example.company.company.CompanyPackage"/>
    </extension>
 
@@ -20,19 +20,19 @@
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/company/people"
+            uri="http://mipalgu.github.io/swift-modelling/test/company/people"
             class="org.example.company.company.people.PeoplePackage"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/company/projects"
+            uri="http://mipalgu.github.io/swift-modelling/test/company/projects"
             class="org.example.company.company.projects.ProjPackage"/>
    </extension>
 
    <extension point="org.eclipse.emf.ecore.generated_package">
       <package
-            uri="http://swift-modelling.org/test/company/projects/archive"
+            uri="http://mipalgu.github.io/swift-modelling/test/company/projects/archive"
             class="org.example.company.company.projects.archive.ArchivePackage"/>
    </extension>
 

@@ -55,7 +55,7 @@ private:
     // @generated
     ArchivePackage() {
         m_info.name = "archive";
-        m_info.nsURI = "http://swift-modelling.org/test/company/projects/archive";
+        m_info.nsURI = "http://mipalgu.github.io/swift-modelling/test/company/projects/archive";
         m_info.nsPrefix = "archive";
         m_info.classes = {
             ClassInfo{"Record", false, {}, {

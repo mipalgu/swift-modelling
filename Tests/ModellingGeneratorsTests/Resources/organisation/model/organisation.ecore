@@ -5,7 +5,7 @@
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
     name="organisation"
-    nsURI="http://swift-modelling.org/test/organisation"
+    nsURI="http://mipalgu.github.io/swift-modelling/test/organisation"
     nsPrefix="org">
   <eClassifiers
       xsi:type="ecore:EClass"

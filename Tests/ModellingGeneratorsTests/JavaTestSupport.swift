@@ -164,7 +164,7 @@ struct TemplateHarness {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let imports = modules.map { "[import \($0)/]" }.joined(separator: "\n")
         let module = """
-            [module generate('http://www.eclipse.org/emf/2002/GenModel', 'http://swift-modelling.org/typemapping/1.0')/]
+            [module generate('http://www.eclipse.org/emf/2002/GenModel', '\(ModellingNamespace.typeMapping)')/]
             \(imports)
             [template public generate(genModel : GenModel)]
             [file ('result.txt')]\(body)[/file]
