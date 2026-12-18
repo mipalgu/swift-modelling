@@ -256,4 +256,53 @@ struct TimeLimitTests {
             }
         }
     }
+
+    @Test(
+        "negative, zero and NaN time limits return 0 nanoseconds",
+        arguments: [-1.0, -0.0, 0.0, Double.nan, -Double.infinity]
+    )
+    func nonPositiveOrNaNTimeLimitReturnsZero(seconds: TimeInterval) {
+        #expect(TestCommand.nanoseconds(for: seconds) == 0)
+    }
+
+    @Test("positive infinity and nextUp past longestTimeLimit are not kept")
+    func beyondLongestTimeLimitReturnsNil() {
+        #expect(TestCommand.nanoseconds(for: Double.infinity) == nil)
+        #expect(TestCommand.nanoseconds(for: TestCommand.longestTimeLimit.nextUp) == nil)
+    }
+
+    @Test(
+        "option validation rejects non-positive, NaN and infinite --timeout values",
+        arguments: ["--timeout=-1", "--timeout=-0.0", "--timeout=0", "--timeout=-inf", "--timeout=inf", "--timeout=nan"]
+    )
+    func optionValidationRejectsInvalidTimeout(argument: String) {
+        #expect(throws: Error.self) {
+            _ = try TestCommand.parse([argument])
+        }
+    }
+
+    @Test(
+        "option validation accepts positive finite boundary --timeout values",
+        arguments: [
+            "--timeout=\(TestCommand.longestTimeLimit)",
+            "--timeout=\(TestCommand.longestTimeLimit.nextUp)",
+        ]
+    )
+    func optionValidationAcceptsValidTimeout(argument: String) throws {
+        let command = try TestCommand.parse([argument])
+        #expect(command.timeout.isFinite)
+        #expect(command.timeout > 0)
+    }
+
+    @Test("formattedSeconds handles boundary and non-finite inputs deterministically")
+    func formattedSecondsBoundaries() {
+        let maxInside = Double(Int.max).nextDown
+        #expect(TestCommand.formattedSeconds(Double.nan) == "\(Double.nan)")
+        #expect(TestCommand.formattedSeconds(Double.infinity) == "\(Double.infinity)")
+        #expect(TestCommand.formattedSeconds(-Double.infinity) == "\(-Double.infinity)")
+        #expect(TestCommand.formattedSeconds(Double(Int.max)) == "\(Double(Int.max))")
+        #expect(TestCommand.formattedSeconds(maxInside) == "\(Int(maxInside))")
+        #expect(TestCommand.formattedSeconds(Double(Int.min)) == "\(Double(Int.min))")
+        #expect(TestCommand.formattedSeconds(5.0) == "5")
+    }
 }

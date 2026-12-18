@@ -304,10 +304,15 @@ struct TestCommand: AsyncParsableCommand, ATLSourceReading, ATLOutputWriting {
 
     /// The number of nanoseconds in a time limit, if the time limit is kept.
     ///
-    /// - Parameter seconds: The time limit in seconds, which must be positive.
-    /// - Returns: The time limit in nanoseconds, or `nil` if it is longer than
-    ///   ``longestTimeLimit`` and is therefore not kept.
+    /// Negative values and `NaN` return `0` (a time limit that has already passed).
+    /// Values longer than ``longestTimeLimit``, including positive infinity, return `nil`
+    /// because the time limit is not kept.
+    ///
+    /// - Parameter seconds: The time limit in seconds.
+    /// - Returns: The time limit in nanoseconds, `0` for a negative value or `NaN`, or `nil`
+    ///   if the value is longer than ``longestTimeLimit``.
     static func nanoseconds(for seconds: TimeInterval) -> UInt64? {
+        if seconds.isNaN || seconds <= 0 { return 0 }
         guard seconds <= longestTimeLimit else { return nil }
         return UInt64(seconds * 1_000_000_000)
     }

@@ -230,7 +230,7 @@ public struct GenerationProgressUpdate: Sendable, Equatable {
     /// The completed share of the work between zero and one, or `nil` if the total is not known.
     public var fraction: Double? {
         guard let total, total > 0 else { return nil }
-        return min(1, Double(completed) / Double(total))
+        return min(1, max(0, Double(completed) / Double(total)))
     }
 
     /// Creates a progress report.
