@@ -6,6 +6,7 @@
 //
 import ECore
 import Foundation
+import MTL
 import Testing
 
 @testable import ModellingGenerators
@@ -160,6 +161,23 @@ struct EarlierNamespaceTests {
         let earlier = try #require(await resourceSet.getMetamodel(uri: Self.earlierTypeMapping))
         #expect(earlier.id == current.id)
         #expect(current.nsURI == ModellingNamespace.typeMapping)
+    }
+
+    @Test("A module header that names the earlier namespace binds to the bundled type mapping metamodel")
+    func moduleHeaderBindsUnderEarlierNamespace() async throws {
+        let set = try TemplateSet.assemble(language: "java")
+        defer { set.remove() }
+        let resourceSet = ResourceSet()
+        _ = try await TemplateRun.loadDataModels(of: set, into: resourceSet)
+        let typeMapping = try #require(await resourceSet.getMetamodel(uri: ModellingNamespace.typeMapping))
+        #expect(typeMapping.nsURI == ModellingNamespace.typeMapping)
+        let module = try await MTLParser().parse("[module m('\(Self.earlierTypeMapping)')/]", filename: "m.mtl")
+        let bound = module.binding(to: [typeMapping], accepting: ModellingNamespace.acceptedURIs(for:))
+        #expect(bound.unboundMetamodelURIs.isEmpty)
+        #expect(bound.metamodels.values.map(\.nsURI) == [ModellingNamespace.typeMapping])
+        let exact = module.binding(to: [typeMapping])
+        #expect(exact.metamodels.isEmpty)
+        #expect(exact.unboundMetamodelURIs == [Self.earlierTypeMapping])
     }
 
     @Test("A type table that names the earlier namespace gives the same files", arguments: languages)

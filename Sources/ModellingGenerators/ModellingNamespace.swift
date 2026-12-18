@@ -36,10 +36,17 @@ public enum ModellingNamespace {
     /// A namespace URI under ``prefix`` or ``earlierPrefix`` is accepted with either prefix in
     /// front of the same path. Any other namespace URI is accepted as it is.
     ///
+    /// Pass this function to `MTLModule.binding(to:accepting:)` to bind a module whose header
+    /// names a metamodel of this library under either prefix to the package of that metamodel.
+    ///
+    /// ```swift
+    /// let bound = module.binding(to: packages, accepting: ModellingNamespace.acceptedURIs(for:))
+    /// ```
+    ///
     /// - Parameter uri: The namespace URI of a metamodel.
     /// - Returns: The namespace URI itself, followed by the same path under the other prefix if
     ///   the URI starts with one of them.
-    package static func acceptedURIs(for uri: String) -> [String] {
+    public static func acceptedURIs(for uri: String) -> [String] {
         for (own, other) in [(prefix, earlierPrefix), (earlierPrefix, prefix)] where uri.hasPrefix(own) {
             return [uri, other + uri.dropFirst(own.count)]
         }
